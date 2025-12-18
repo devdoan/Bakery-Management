@@ -34,7 +34,7 @@ out/
 *.class
 data/bills/
 resources/cakeAvatar
-data
+
 resources
 Bakery_Manage.iml
 out

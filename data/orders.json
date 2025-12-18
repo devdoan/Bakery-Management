@@ -1,0 +1,305 @@
+[
+  {
+    "customerName": "11",
+    "customerPhone": "1",
+    "orderId": "INV-1766055119859",
+    "orderDate": "2025-12-18T17:51:59.8593523",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-18-9f3f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 7,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 1,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "11",
+    "customerPhone": "1",
+    "orderId": "INV-1766055132912",
+    "orderDate": "2025-12-18T17:52:12.9127731",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-18-9f3f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 7,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 1,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "11",
+    "customerPhone": "1",
+    "orderId": "INV-1766055985223",
+    "orderDate": "2025-12-18T18:06:25.2248128",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-18-9f3f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 7,
+              "currentQty": 3
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-1c87",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-9424",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 1,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "Nhật Ân",
+    "customerPhone": "1",
+    "orderId": "INV-1766056189248",
+    "orderDate": "2025-12-18T18:09:49.2488535",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-18-9f3f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 7,
+              "currentQty": 2
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-1c87",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-9424",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 1,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "Nhật Ân",
+    "customerPhone": "1",
+    "orderId": "INV-1766078296696",
+    "orderDate": "2025-12-19T00:18:16.6966413",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-18-9f3f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 7,
+              "currentQty": 1
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-1c87",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            },
+            {
+              "batchCode": "BATCH-2025-12-18-9424",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-18",
+              "expDate": "2025-12-21",
+              "initialQty": 3,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 1,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "Nhật Ân",
+    "customerPhone": "1",
+    "orderId": "INV-1766079383635",
+    "orderDate": "2025-12-19T00:36:23.6350304",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 3,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "customerName": "Nhật Ân",
+    "customerPhone": "1",
+    "orderId": "INV-1766079441892",
+    "orderDate": "2025-12-19T00:37:21.8929597",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 4,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
+  }
+]

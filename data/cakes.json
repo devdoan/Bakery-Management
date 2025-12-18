@@ -1,0 +1,41 @@
+[
+  {
+    "flavor": "trứng gà",
+    "size": "Nhỏ",
+    "productBatches": [],
+    "id": "banhmi",
+    "name": "Bánh Mì",
+    "basePrice": 20000.0,
+    "sellPrice": 40000.0,
+    "recipe": {
+      "bot": 0.1,
+      "trung": 2.0
+    }
+  },
+  {
+    "flavor": "trứng",
+    "size": "Nhỏ",
+    "productBatches": [],
+    "id": "tira",
+    "name": "Tiramisu",
+    "basePrice": 0.0,
+    "sellPrice": 10000.0,
+    "recipe": {
+      "bot": 0.1,
+      "trung": 3.0
+    }
+  },
+  {
+    "flavor": "dâu",
+    "size": "Nhỏ",
+    "productBatches": [],
+    "id": "baba",
+    "name": "Babaroti",
+    "basePrice": 0.0,
+    "sellPrice": 20000.0,
+    "recipe": {
+      "bot": 0.3,
+      "trung": 2.0
+    }
+  }
+]
