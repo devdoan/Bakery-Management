@@ -61,7 +61,7 @@ public class EmployeeManager {
         save();
     }
     // Tự động sinh mã cho Nhân viên
-    private String generateNextCashierId() {
+    public String generateNextCashierId() {
         int maxId = 0;
         String prefix = "CASHIER_";
 
@@ -188,5 +188,82 @@ public class EmployeeManager {
 
     public List<Employee> getAllEmployees() {
         return employees;
+    }
+
+    /**
+     * Hàm này được EmployeeManagementView gọi để sửa thông tin tổng hợp
+     */
+    public void updateEmployee(String id, String newName, String newUsername, String newPhone, String newAddr, String newPass, String newRole) {
+        Employee target = findById(id);
+        if (target == null) throw new RuntimeException("Không tìm thấy nhân viên: " + id);
+
+        // 1. Xử lý đổi tên đăng nhập (Kiểm tra trùng)
+        // Nếu tên mới KHÁC tên cũ -> Thì mới kiểm tra xem có ai dùng chưa
+        if (!target.getUsername().equals(newUsername)) {
+            if (findByUsername(newUsername) != null) {
+                throw new RuntimeException("Tên đăng nhập '" + newUsername + "' đã tồn tại!");
+            }
+            target.setUsername(newUsername); // Cập nhật tên mới
+        }
+
+        // 2. Cập nhật thông tin khác
+        target.setName(newName);
+        target.setPhoneNumber(newPhone);
+        target.setAddress(newAddr);
+
+        if (newPass != null && !newPass.trim().isEmpty()) {
+            target.setPassword(newPass);
+        }
+
+        // 3. Xử lý ĐỔI CHỨC VỤ
+        boolean isCurrentManager = target instanceof Manager;
+        boolean wantBeManager = newRole.equalsIgnoreCase("MANAGER");
+
+        if (isCurrentManager != wantBeManager) {
+            this.employees.remove(target);
+
+            Employee newEmp;
+            // Lấy username/password hiện tại (đã được cập nhật ở trên)
+            String currentUsername = target.getUsername();
+            String currentPassword = target.getPassword();
+
+            if (wantBeManager) {
+                newEmp = new Manager(id, newName, currentUsername, currentPassword);
+            } else {
+                newEmp = new Cashier(id, newName, currentUsername, currentPassword);
+            }
+
+            newEmp.setPhoneNumber(newPhone);
+            newEmp.setAddress(newAddr);
+
+            this.employees.add(newEmp);
+        }
+
+        save(); // Lưu xuống JSON
+        System.out.println("Đã lưu cập nhật (bao gồm Username) cho: " + id);
+    }
+
+    public void deleteEmployee(String id) {
+        // Gọi lại hàm fireEmployee cũ, hoặc viết logic xóa đơn giản
+        // Ở đây ta truyền "ADMIN_SYSTEM" để giả lập admin đang xóa
+        try {
+            fireEmployee("ADMIN_SYSTEM", id);
+        } catch (RuntimeException e) {
+            // Nếu hàm fireEmployee báo lỗi (VD: không tìm thấy), ta ném tiếp lỗi ra ngoài
+            throw e;
+        }
+    }
+
+    // Thêm hàm đổi mật khẩu cá nhân (Cho Cashier tự đổi)
+    public void changePassword(String empId, String oldPass, String newPass) {
+        Employee emp = findById(empId);
+        if (emp != null) {
+            // Kiểm tra mật khẩu cũ có đúng không
+            if (!emp.getPassword().equals(oldPass)) {
+                throw new RuntimeException("Mật khẩu cũ không chính xác!");
+            }
+            emp.setPassword(newPass);
+            save();
+        }
     }
 }

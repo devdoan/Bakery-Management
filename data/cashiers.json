@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "CASHIER_00001",
+    "name": "Võ Hoàng Phi Oanh",
+    "phoneNumber": "02703833768",
+    "address": "20 Bửu ĐÌnh",
+    "username": "oanh",
+    "password": "123",
+    "role": "CASHIER",
+    "hireDate": "2025-12-19",
+    "isActive": true
+  }
+]

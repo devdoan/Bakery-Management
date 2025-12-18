@@ -44,6 +44,7 @@ public abstract class Employee {
     public String getId() { return id; }
     public String getName() { return name; }
     public String getUsername() {return username;}
+    public String getPassword() {return password;}
     public EmployeeRole getRole() { return role; }
     public boolean isActive() { return isActive; }
     public String getPhoneNumber() { return phoneNumber; }
@@ -55,4 +56,5 @@ public abstract class Employee {
     public void setPassword(String password) { this.password = password; }
     public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
     public void setAddress(String address) { this.address = address; }
+    public void setUsername(String username) {this.username = username;}
 }

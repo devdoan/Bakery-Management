@@ -102,7 +102,7 @@ public class RevenueView extends JDialog {
         add(pnlFilterContainer, BorderLayout.NORTH);
 
         // --- 2. CENTER: BẢNG CHI TIẾT ---
-        String[] cols = {"Tên Sản Phẩm", "Số Lượng Bán", "Doanh Thu (VND)"};
+        String[] cols = {"Tên Sản Phẩm", "Số Lượng Bán","Đơn Giá", "Doanh Thu (VND)"};
         tableModel = new DefaultTableModel(cols, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
         };
@@ -115,6 +115,7 @@ public class RevenueView extends JDialog {
         rightRenderer.setHorizontalAlignment(JLabel.RIGHT);
         tblDetails.getColumnModel().getColumn(1).setCellRenderer(rightRenderer);
         tblDetails.getColumnModel().getColumn(2).setCellRenderer(rightRenderer);
+        tblDetails.getColumnModel().getColumn(3).setCellRenderer(rightRenderer);
 
         JScrollPane scroll = new JScrollPane(tblDetails);
         scroll.setBorder(BorderFactory.createTitledBorder("Chi tiết bán hàng trong khoảng thời gian chọn"));
@@ -162,9 +163,17 @@ public class RevenueView extends JDialog {
             // 5. Hiển thị dữ liệu
             tableModel.setRowCount(0);
             for (Map.Entry<String, double[]> entry : report.productDetails.entrySet()) {
+                String prodName = entry.getKey();
+                double qty = entry.getValue()[0];
+                double revenue = entry.getValue()[1];
+
+                // Tính đơn giá trung bình (Tránh chia cho 0)
+                double avgPrice = (qty == 0) ? 0 : (revenue / qty);
+
                 tableModel.addRow(new Object[]{
                         entry.getKey(),
                         String.format("%,.0f", entry.getValue()[0]),
+                        String.format("%,.0f", avgPrice),
                         String.format("%,.0f", entry.getValue()[1])
                 });
             }

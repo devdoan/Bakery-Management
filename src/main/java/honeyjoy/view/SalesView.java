@@ -109,7 +109,9 @@ public class SalesView extends JFrame {
         // MENU MANAGER
         if (isManager) {
             JMenuItem itemStaff = new JMenuItem("Quản lý Nhân Viên");
-            itemStaff.addActionListener(e -> showFeature("Quản Lý Nhân Sự"));
+            itemStaff.addActionListener(e -> {
+                new EmployeeManagementView(this, employeeManager);
+            });
 
             // --- [ĐÃ SỬA] KẾT NỐI VÀ TỰ ĐỘNG REFRESH KHI ĐÓNG ---
             JMenuItem itemProduct = new JMenuItem("Quản lý Loại Bánh & Giá");
@@ -154,7 +156,25 @@ public class SalesView extends JFrame {
             public void mouseEntered(MouseEvent e) { menuMain.doClick(); }
         });
 
+        // --- MENU TÀI KHOẢN (MỚI THÊM VÀO ĐỂ SỬA LỖI) ---
+        JMenu menuAccount = new JMenu("  TÀI KHOẢN (" + currentUser.getUsername() + ")  ");
+        styleMenu(menuAccount);
+
+        JMenuItem itemChangePass = new JMenuItem("Đổi Mật Khẩu");
+        itemChangePass.addActionListener(e -> {
+            new ChangePasswordDialog(this, employeeManager, currentUser.getId());
+        });
+
+        JMenuItem itemLogoutAccount = new JMenuItem("Đăng Xuất");
+        itemLogoutAccount.addActionListener(e -> dispose());
+
+        menuAccount.add(itemChangePass);
+        menuAccount.addSeparator();
+        menuAccount.add(itemLogoutAccount);
+        // ------------------------------------------------
+
         menuBar.add(menuMain);
+        menuBar.add(menuAccount); // Đã có biến menuAccount bên trên, hết lỗi
         navbar.add(menuBar, BorderLayout.EAST);
         this.add(navbar, BorderLayout.NORTH);
 
