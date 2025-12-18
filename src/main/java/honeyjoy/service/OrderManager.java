@@ -138,16 +138,20 @@ public class OrderManager {
     }
 
     // --- [MỚI] TÍNH TOÁN DOANH THU ---
-    public RevenueReport getRevenueReport(LocalDate date, String employeeId) {
-        RevenueReport report = new RevenueReport(); // Sử dụng class từ util
+    public RevenueReport getRevenueReport(LocalDate fromDate, LocalDate toDate, String employeeId) {
+        RevenueReport report = new RevenueReport();
 
         for (Order order : orders) {
-            // 1. Chỉ tính đơn đã bán thành công (CONFIRMED hoặc COMPLETED)
-            // Bỏ qua đơn bị hủy (CANCELLED)
+            // 1. Chỉ tính đơn đã bán thành công
             if (order.getStatus() == OrderStatus.CANCELLED) continue;
 
-            // 2. Lọc theo ngày
-            if (!order.getOrderDate().toLocalDate().equals(date)) continue;
+            // 2. [QUAN TRỌNG] Lọc theo khoảng thời gian
+            LocalDate orderDate = order.getOrderDate().toLocalDate();
+
+            // Nếu ngày đơn < ngày bắt đầu HOẶC ngày đơn > ngày kết thúc -> Bỏ qua
+            if (orderDate.isBefore(fromDate) || orderDate.isAfter(toDate)) {
+                continue;
+            }
 
             // 3. Lọc theo nhân viên
             if (employeeId != null && !employeeId.equals("ALL")) {
@@ -159,7 +163,7 @@ public class OrderManager {
                 }
             }
 
-            // 4. Cộng dồn dữ liệu vào báo cáo
+            // 4. Cộng dồn dữ liệu
             report.totalRevenue += order.getFinalTotal();
             report.totalOrders++;
 
