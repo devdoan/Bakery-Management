@@ -46,15 +46,23 @@ Dự án được viết bằng ngôn ngữ JAVA, trên IDE Intellij của JetBr
 ## **Cách chạy dự án trên IDEA**
 
 1. Tạo một thư mục dự án trên IDE.
-2. Tái cấu trúc dự án theo cấu trúc:
-   ```text
-   Project_directory/
-   ├── data/                  # Chứa các file JSON lưu dữ liệu (employees, products, orders...)
-   ├── src/main/java/honeyjoy/
-   │   ├── model/             # Các lớp thực thể (Product, Employee, Order...)
-   │   ├── view/              # Giao diện người dùng (SalesView, LoginView...)
-   │   ├── service/           # Xử lý nghiệp vụ (OrderManager, InventoryService...)
-   │   └── util/              # Các tiện ích (JsonFileHandler, RevenueReport...)
-   ├── src/main/resources/    # Hình ảnh, icon (cakeAvatar...)
-   └── README.md              # File hướng dẫn này
-   ```
+   1. Tái cấu trúc dự án theo cấu trúc:
+      ```
+      Project_directory/
+          ├── data/
+          │   └── bills
+          ├── lib  
+          ├── out  
+          ├── src/
+          │   └── main/
+          │       ├── java/
+          │       │   └── honeyjoy/ 
+          │       │       ├── model 
+          │       │       ├── service
+          │       │       ├── util
+          │       │       ├── view
+          │       │       └── Main.java
+          │       └── resources
+          └── README.md
+      ```
+   2.
