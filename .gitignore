@@ -30,7 +30,6 @@ bin/
 .DS_Store
 
 .idea/
-out/
 *.class
 data/bills/
 resources/cakeAvatar

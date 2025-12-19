@@ -9,7 +9,7 @@
         "mfgDate": "2025-12-19",
         "expDate": "2025-12-22",
         "initialQty": 10,
-        "currentQty": 5
+        "currentQty": 3
       }
     ],
     "id": "banhmi",
@@ -31,7 +31,7 @@
         "mfgDate": "2025-12-19",
         "expDate": "2025-12-22",
         "initialQty": 10,
-        "currentQty": 5
+        "currentQty": 3
       }
     ],
     "id": "tira",
@@ -63,6 +63,29 @@
     "recipe": {
       "bot": 0.3,
       "trung": 2.0
+    }
+  },
+  {
+    "flavor": "None",
+    "size": "Nhỏ",
+    "productBatches": [
+      {
+        "batchCode": "BATCH-2025-12-19-2301",
+        "productId": "cookie",
+        "mfgDate": "2025-12-19",
+        "expDate": "2025-12-22",
+        "initialQty": 10,
+        "currentQty": 10
+      }
+    ],
+    "id": "cookie",
+    "name": "Cookie",
+    "basePrice": 0.0,
+    "sellPrice": 10000.0,
+    "type": "CAKE",
+    "recipe": {
+      "bot": 0.1,
+      "trung": 4.0
     }
   }
 ]

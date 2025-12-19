@@ -5,21 +5,10 @@
     "unit": "kg",
     "batches": [
       {
-        "batchCode": "IMP-2025-12-18-7adf",
-        "ingredientId": "bot",
-        "ingredientName": "Bột làm bánh",
-        "currentQty": 0.5999999999999999,
-        "initialQty": 10.0,
-        "receivedDate": "2025-12-18",
-        "expDate": "2026-01-17",
-        "totalImportCost": 100000.0,
-        "pricePerUnit": 10000.0
-      },
-      {
         "batchCode": "IMP-2025-12-18-1d92",
         "ingredientId": "bot",
         "ingredientName": "Bột làm bánh",
-        "currentQty": 100.0,
+        "currentQty": 99.6,
         "initialQty": 100.0,
         "receivedDate": "2025-12-18",
         "expDate": "2026-01-27",
@@ -33,6 +22,17 @@
     "name": "Trứng gà",
     "unit": "quả",
     "batches": [
+      {
+        "batchCode": "IMP-2025-12-19-346e",
+        "ingredientId": "trung",
+        "ingredientName": "Trứng gà",
+        "currentQty": 10.0,
+        "initialQty": 50.0,
+        "receivedDate": "2025-12-19",
+        "expDate": "2026-01-02",
+        "totalImportCost": 100000.0,
+        "pricePerUnit": 2000.0
+      },
       {
         "batchCode": "IMP-2025-12-18-a635",
         "ingredientId": "trung",

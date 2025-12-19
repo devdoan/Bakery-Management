@@ -530,5 +530,72 @@
     ],
     "discount": 0.0,
     "status": "CONFIRMED"
+  },
+  {
+    "customerName": "Nhật Anh",
+    "customerPhone": "0866966834",
+    "orderId": "INV-1766159881957",
+    "orderDate": "2025-12-19T22:58:01.9572791",
+    "employeeId": "ADMIN_OWNER",
+    "items": [
+      {
+        "product": {
+          "flavor": "trứng gà",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-19-f47f",
+              "productId": "banhmi",
+              "mfgDate": "2025-12-19",
+              "expDate": "2025-12-22",
+              "initialQty": 10,
+              "currentQty": 3
+            }
+          ],
+          "id": "banhmi",
+          "name": "Bánh Mì",
+          "basePrice": 20000.0,
+          "sellPrice": 40000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 2.0
+          }
+        },
+        "quantity": 2,
+        "productId": "banhmi",
+        "productName": "Bánh Mì",
+        "unitPrice": 40000.0
+      },
+      {
+        "product": {
+          "flavor": "trứng",
+          "size": "Nhỏ",
+          "productBatches": [
+            {
+              "batchCode": "BATCH-2025-12-19-4e44",
+              "productId": "tira",
+              "mfgDate": "2025-12-19",
+              "expDate": "2025-12-22",
+              "initialQty": 10,
+              "currentQty": 3
+            }
+          ],
+          "id": "tira",
+          "name": "Tiramisu",
+          "basePrice": 0.0,
+          "sellPrice": 10000.0,
+          "recipe": {
+            "bot": 0.1,
+            "trung": 3.0
+          }
+        },
+        "quantity": 2,
+        "productId": "tira",
+        "productName": "Tiramisu",
+        "unitPrice": 10000.0
+      }
+    ],
+    "discount": 0.0,
+    "status": "CONFIRMED"
   }
 ]
