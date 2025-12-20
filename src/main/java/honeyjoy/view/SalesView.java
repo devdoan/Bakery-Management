@@ -10,6 +10,7 @@ import honeyjoy.service.InventoryService;
 import honeyjoy.service.OrderManager;
 
 import javax.imageio.ImageIO;
+import java.io.File;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -146,7 +147,7 @@ public class SalesView extends JFrame {
         itemRevenue.addActionListener(e -> handleRevenueReport());
         menuMain.add(itemRevenue);
 
-        menuMain.addSeparator();
+        //menuMain.addSeparator();
         //JMenuItem itemLogout = new JMenuItem("Đăng Xuất / Thoát");
         //itemLogout.addActionListener(e -> dispose());
         //menuMain.add(itemLogout);
@@ -325,7 +326,7 @@ public class SalesView extends JFrame {
         //if(sel == 0) JOptionPane.showMessageDialog(this, "Hiển thị doanh thu TOÀN BỘ...");
         //else if (sel == 1) JOptionPane.showMessageDialog(this, "Hiển thị danh sách nhân viên để chọn...");
     }
-
+    /*
     private ImageIcon loadResizedImage(String path, int w, int h) {
         try {
             URL url = getClass().getResource(path);
@@ -336,6 +337,41 @@ public class SalesView extends JFrame {
         } catch (Exception e) {
             return null;
         }
+    }
+
+     */
+    private ImageIcon loadResizedImage(String imagePath, int w, int h) {
+        // imagePath ví dụ: "/cakeAvatar/CAKE_001.jpg"
+        // trích xuất ID: "CAKE_001"
+        try {
+            BufferedImage img = null;
+
+            // Lấy ID sản phẩm từ đường dẫn (Hơi thủ công nhưng giữ logic cũ của bạn)
+            String fileName = imagePath.substring(imagePath.lastIndexOf("/") + 1); // CAKE_001.jpg
+
+            // 1. Kiểm tra thư mục "images" bên ngoài trước
+            File externalFile = new File("images/" + fileName);
+            if (externalFile.exists()) {
+                img = ImageIO.read(externalFile);
+            }
+
+            // 2. Nếu không có, tìm trong Resource bên trong file EXE
+            if (img == null) {
+                URL internalUrl = getClass().getResource(imagePath);
+                if (internalUrl != null) {
+                    img = ImageIO.read(internalUrl);
+                }
+            }
+
+            // 3. Resize ảnh
+            if (img != null) {
+                Image scaled = img.getScaledInstance(w, h, Image.SCALE_SMOOTH);
+                return new ImageIcon(scaled);
+            }
+        } catch (Exception e) {
+            // e.printStackTrace();
+        }
+        return null; // Trả về null để bên ngoài tự set ảnh default
     }
 
     private void styleButton(JButton btn, Color bg, Color text) {

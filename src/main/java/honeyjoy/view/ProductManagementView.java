@@ -263,7 +263,8 @@ public class ProductManagementView extends JFrame {
                     return;
                 }
 
-                if (selectedImageFile != null) saveImageToResources(selectedImageFile, txtId.getText());
+                //if (selectedImageFile != null) saveImageToResources(selectedImageFile, txtId.getText());
+                if (selectedImageFile != null) saveImageToExternal(selectedImageFile, txtId.getText());
 
                 Cake cake;
                 if (productToEdit == null) {
@@ -588,7 +589,7 @@ public class ProductManagementView extends JFrame {
             } catch (IOException e) { e.printStackTrace(); }
         }
     }
-
+    /*
     private void updateImagePreview(String path) {
         try {
             URL url = getClass().getResource(path);
@@ -598,6 +599,88 @@ public class ProductManagementView extends JFrame {
                 lblImagePreview.setText("");
             } else { lblImagePreview.setIcon(null); lblImagePreview.setText("Chưa có ảnh"); }
         } catch (Exception e) { lblImagePreview.setIcon(null); }
+    } */
+    // 1. HÀM HIỂN THỊ ẢNH (Ưu tiên ảnh bên ngoài -> sau đó đến ảnh mặc định bên trong)
+    private void updateImagePreview(String productId) {
+        try {
+            BufferedImage img = null;
+
+            // BƯỚC 1: Tìm ảnh ở thư mục "images" bên ngoài file EXE
+            File externalFile = new File("images/" + productId + ".jpg");
+            if (externalFile.exists()) {
+                img = ImageIO.read(externalFile);
+            }
+
+            // BƯỚC 2: Nếu bên ngoài không có, tìm trong Resources (Ảnh mặc định đóng gói theo app)
+            if (img == null) {
+                URL internalUrl = getClass().getResource("/cakeAvatar/" + productId + ".jpg");
+                if (internalUrl != null) {
+                    img = ImageIO.read(internalUrl);
+                }
+            }
+
+            // BƯỚC 3: Nếu vẫn không có, dùng ảnh mặc định
+            if (img == null) {
+                URL defaultUrl = getClass().getResource("/cakeAvatar/default.png");
+                if (defaultUrl != null) img = ImageIO.read(defaultUrl);
+            }
+
+            // Hiển thị
+            if (img != null) {
+                lblImagePreview.setIcon(new ImageIcon(img.getScaledInstance(180, 180, Image.SCALE_SMOOTH)));
+                lblImagePreview.setText("");
+            } else {
+                lblImagePreview.setIcon(null);
+                lblImagePreview.setText("Không có ảnh");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            lblImagePreview.setIcon(null);
+        }
+    }
+
+    /*
+    // 2. HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
+    private void saveImageToExternal(File srcFile, String productId) {
+        try {
+            // Tạo thư mục images nếu chưa có
+            File dir = new File("images");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            // Copy file ảnh vào đó (đè lên nếu đã có)
+            File destFile = new File(dir, productId + ".jpg");
+            Files.copy(srcFile.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            System.out.println("Đã lưu ảnh tại: " + destFile.getAbsolutePath());
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi lưu ảnh: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+     */
+    // 2. HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
+    private void saveImageToExternal(File srcFile, String productId) {
+        try {
+            // Tạo thư mục images nếu chưa có
+            File dir = new File("images");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            // Copy file ảnh vào đó (đè lên nếu đã có)
+            File destFile = new File(dir, productId + ".jpg");
+            Files.copy(srcFile.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            System.out.println("Đã lưu ảnh tại: " + destFile.getAbsolutePath());
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi lưu ảnh: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     private void saveImageToResources(File src, String id) {

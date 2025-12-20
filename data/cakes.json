@@ -100,5 +100,18 @@
     "recipe": {
       "bot": 0.09999999999999999
     }
+  },
+  {
+    "flavor": "Phô mai",
+    "size": "Vừa",
+    "productBatches": [],
+    "id": "dongxu",
+    "name": "Bánh Đồng Xu",
+    "basePrice": 0.0,
+    "sellPrice": 30000.0,
+    "type": "CAKE",
+    "recipe": {
+      "bot": 0.3
+    }
   }
 ]
