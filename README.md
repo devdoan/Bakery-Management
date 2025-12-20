@@ -65,4 +65,19 @@ Dự án được viết bằng ngôn ngữ JAVA, trên IDE Intellij của JetBr
           │       └── resources
           └── README.md
       ```
-   2.
+   2. Vào File -> Project Structure -> Mục bên trái ProJect Settings -> Mục Project -> Đưa đường dẫn cho Compiler Output thành Đường dẫn tuyệt đối của tệp "out"
+   3. ở phần thư viện (mục lib) -> Project Structure -> Mục bên trái ProJect Settings -> Library bấm dấu cộng ở ô trên cùng, chọn vào 2 thư viện cần thiết đang có trên máy tính (hiện tại đang nằm trong file lib luôn rồi) -> Vào phần Module -> Chuyển qua dependencies chọn dấu tick xanh vào 2 thư viện. (nhớ ok rồi apply cho các bước)
+   4. Chuột phải vào tệp java trong src\main\java và Mark Directory as -> Source Root
+   5. resources cần được mark as Resource Root
+
+Note: Nhớ vào Project Structure phần Modules bấm vào dấu cộng trên cùng, chọn tệp chứa toàn bộ dự án, nếu dự án chưa được thêm vào project. Phải tải và cài đặt JDK 25 để chạy được code gốc nhé.
+
+Hiện tại còn nhiều file chưa được dùng đến, không phải là không dùng mà là đang được phát triển tiếp tính năng, sẽ hoàn thành trong tương lai ngắn.
+
+Nếu việc thiết lập bằng source gốc có khó khăn thì có một bản thực thi (.exe) cho bạn trải nghiệm: https://drive.google.com/drive/folders/104-z1zs9LDc5v5wNZbN2mq_7XJiGipYl?hl=vi
+
+
+Chúc mọi người vui! Đoàn Kết!
+
+
+Nếu cần thiết ***gấp*** thì hãy "La làng lên" ở số điện thoại 0365064577.
