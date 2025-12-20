@@ -40,10 +40,11 @@ public abstract class Order {
         return getSubtotal() - discount;
     }
 
-    // Setters / Getters
+    // Setters
     public void setDiscount(double discount) { this.discount = discount; }
     public void setStatus(OrderStatus status) { this.status = status; }
 
+    // Getters
     public String getOrderId() { return orderId; }
     public OrderStatus getStatus() { return status; }
     public LocalDateTime getOrderDate() { return orderDate; }

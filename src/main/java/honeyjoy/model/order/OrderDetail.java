@@ -49,7 +49,6 @@ public class OrderDetail {
     public void setProduct(Product product) {
         this.product = product;
     }
-
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }

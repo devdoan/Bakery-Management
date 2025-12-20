@@ -52,7 +52,7 @@ public class CheckoutView extends JDialog {
     }
 
     private void initComponents() {
-        // 1. HEADER
+        // HEADER
         JPanel headerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         headerPanel.setBackground(Color.decode("#2c3e50"));
         JLabel lblTitle = new JLabel("XÁC NHẬN ĐƠN HÀNG");
@@ -61,11 +61,11 @@ public class CheckoutView extends JDialog {
         headerPanel.add(lblTitle);
         this.add(headerPanel, BorderLayout.NORTH);
 
-        // 2. CENTER: BẢNG CHI TIẾT + FORM KHÁCH HÀNG
+        // BẢNG CHI TIẾT + FORM KHÁCH HÀNG
         JPanel centerPanel = new JPanel(new GridLayout(1, 2, 20, 0));
         centerPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
 
-        // -- TRÁI: DANH SÁCH MÓN --
+        // -- DANH SÁCH MÓN --
         JPanel pnlList = new JPanel(new BorderLayout());
         pnlList.setBorder(BorderFactory.createTitledBorder("Danh sách sản phẩm"));
 
@@ -90,7 +90,7 @@ public class CheckoutView extends JDialog {
         }
         pnlList.add(new JScrollPane(table), BorderLayout.CENTER);
 
-        // -- PHẢI: THÔNG TIN KHÁCH & TỔNG KẾT --
+        // -- THÔNG TIN KHÁCH & TỔNG KẾT --
         JPanel pnlInfo = new JPanel();
         pnlInfo.setLayout(new BoxLayout(pnlInfo, BoxLayout.Y_AXIS));
         pnlInfo.setBorder(BorderFactory.createTitledBorder("Thông tin khách hàng"));
@@ -105,7 +105,7 @@ public class CheckoutView extends JDialog {
         txtPhone.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Nhập SĐT để tìm...");
         txtName = new JTextField();
 
-        // --- LOGIC TỰ ĐỘNG TÌM KHÁCH HÀNG ---
+        // --- TỰ ĐỘNG TÌM KHÁCH HÀNG ---
         txtPhone.addFocusListener(new FocusAdapter() {
             @Override
             public void focusLost(FocusEvent e) {
@@ -130,7 +130,7 @@ public class CheckoutView extends JDialog {
         gbc.gridx=0; gbc.gridy=1; gbc.gridwidth=1; form.add(new JLabel("Tên Khách Hàng:"), gbc);
         gbc.gridx=1; gbc.gridwidth=2; form.add(txtName, gbc);
 
-        // Tổng tiền (Hiển thị to)
+        // Tổng tiền (TO BỰ Chà Bá)
         JPanel pnlTotal = new JPanel(new BorderLayout());
         pnlTotal.setBorder(new EmptyBorder(30, 0, 10, 0));
         JLabel lblTotalTitle = new JLabel("TỔNG THANH TOÁN:");
@@ -152,7 +152,7 @@ public class CheckoutView extends JDialog {
         centerPanel.add(pnlInfo);
         this.add(centerPanel, BorderLayout.CENTER);
 
-        // 3. BOTTOM: BUTTONS
+        // BOTTOM: BUTTONS
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 15));
         bottomPanel.setBackground(Color.WHITE);
 
@@ -172,24 +172,24 @@ public class CheckoutView extends JDialog {
         this.add(bottomPanel, BorderLayout.SOUTH);
     }
 
-    // --- LOGIC CHỐT ĐƠN ---
+    // --- CHỐT ĐƠN ---
     private void handlePayment() {
         if (cart.isEmpty()) return;
 
         String phone = txtPhone.getText().trim();
         String name = txtName.getText().trim();
 
-        // Validate cơ bản (Bắt buộc nhập tên để in hóa đơn đẹp)
+        // Validate cơ bản
         if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Vui lòng nhập tên khách hàng!", "Thiếu thông tin", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        // 1. Tạo Order Object
+        // Tạo Order Object
         String orderId = "INV-" + System.currentTimeMillis(); // Mã hóa đơn tự sinh
         InStoreOrder newOrder = new InStoreOrder(orderId, currentUser.getId(), name, phone);
 
-        // 2. Chuyển items từ Cart vào Order
+        // Chuyển items từ Cart vào Order
         for (Map.Entry<String, Integer> entry : cart.entrySet()) {
             Product p = inventoryService.getProductById(entry.getKey());
             if (p != null) {
@@ -222,11 +222,11 @@ public class CheckoutView extends JDialog {
         try {
             orderManager.createOrder(newOrder);
 
-            // --- [CẬP NHẬT] XUẤT FILE HÓA ĐƠN TXT ---
+            // --- XUẤT FILE HÓA ĐƠN TXT ---
             honeyjoy.util.BillPrinter.exportBill(newOrder, currentUser.getName());
             // ----------------------------------------
 
-            // 5. Reset và đóng
+            // Reset và đóng
             JOptionPane.showMessageDialog(this,
                     "Thanh toán thành công!\nHóa đơn đã được in ra thư mục '/bills'.");
 

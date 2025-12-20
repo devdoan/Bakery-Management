@@ -50,7 +50,7 @@ public class IngredientBatch {
         return currentQty <= 0;
     }
 
-    // --- THÊM HÀM NÀY ĐỂ ĐIỀU CHỈNH TRỰC TIẾP ---
+    // --- HÀM NÀY ĐỂ ĐIỀU CHỈNH TRỰC TIẾP ---
     public void adjustQuantity(double amount) {
         this.currentQty += amount;
         // Đảm bảo không bị âm
@@ -59,7 +59,7 @@ public class IngredientBatch {
         }
     }
 
-    // --- THÊM HÀM NÀY ĐỂ SỬA NGÀY HẾT HẠN ---
+    // --- HÀM NÀY ĐỂ SỬA NGÀY HẾT HẠN ---
     public void setExpDate(LocalDate newDate) {
         this.expDate = newDate;
     }

@@ -13,7 +13,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 public class InventoryService {
-    // CẢI TIẾN 1: Dùng Map để tìm kiếm nguyên liệu cực nhanh (O(1))
+    // Dùng Map để tìm kiếm nguyên liệu cực nhanh (O(1))
     // Key: IngredientID, Value: Ingredient Object
     private Map<String, Ingredient> inventoryMap;
     private List<Product> productList; // Cần giữ list này để lưu file
@@ -35,7 +35,7 @@ public class InventoryService {
         for (Ingredient ing : inventoryList) {
             this.inventoryMap.put(ing.getId(), ing);
         }
-        // Cách viết gọn hơn bằng Java Stream nếu bạn thích:
+        // Cách viết gọn hơn bằng Java Stream:
         // this.inventoryMap = inventoryList.stream().collect(Collectors.toMap(Ingredient::getId, item -> item));
     }
 
@@ -56,7 +56,7 @@ public class InventoryService {
         return true;
     }
 
-    // Đổi tên hàm từ processProductOrder -> produceProduct cho rõ nghĩa
+    // Đổi tên hàm từ processProductOrder -> produceProduct
     public void produceProduct(Product product, int quantity, int shelfLifeDays) {
         // VALIDATION ĐẦU VÀO
         if (product == null) throw new IllegalArgumentException("Sản phẩm không tồn tại");
@@ -121,13 +121,12 @@ public class InventoryService {
     // HELPER METHODS
     // =========================================================================
 
-    // Hàm giả lập việc lưu dữ liệu xuống file
     private void saveData() {
-        // 1. Save Ingredients
+        // Save Ingredients
         List<Ingredient> ingredients = new ArrayList<>(inventoryMap.values());
         JsonFileHandler.saveToFile(ingredients, INGREDIENT_FILE);
 
-        // 2. Save Products (Tách ra)
+        // Save Products (Tách ra)
         List<Cake> cakes = new ArrayList<>();
         // List<Service> services = new ArrayList<>();
 
@@ -144,7 +143,7 @@ public class InventoryService {
     }
 
     private void loadData() {
-        // 1. Load Ingredients
+        // Load Ingredients
         List<Ingredient> ingredients = JsonFileHandler.loadFromFile(INGREDIENT_FILE, new TypeToken<List<Ingredient>>(){}.getType());
         if(ingredients != null) {
             for (Ingredient ing : ingredients) {
@@ -152,19 +151,19 @@ public class InventoryService {
             }
         }
 
-        // 2. Load Sản phẩm (Ví dụ load Cake)
+        // Load Sản phẩm
         // Lưu ý: Với List<Product> đa hình, Gson cần cấu hình nâng cao.
-        // Để đơn giản cho đồ án, bạn có thể lưu riêng List<Cake>
+        // Để đơn giản cho đồ án, lưu riêng List<Cake>
         List<Cake> cakes = JsonFileHandler.loadFromFile(CAKE_FILE, new TypeToken<List<Cake>>(){}.getType());
         if (cakes != null) productList.addAll(cakes);
 
-        // 3. Load Services (Nếu bạn đã tạo class Service)
+        // Load Services (Nếu đã tạo class Service)
         // List<Service> services = JsonFileHandler.loadFromFile(SERVICE_FILE, new TypeToken<List<Service>>(){}.getType());
         // if (services != null) productList.addAll(services);
     }
 
     // ------------------------------------------------------------------
-    // 1. NGHIỆP VỤ MANAGER: NHẬP KHO NGUYÊN LIỆU (TÍNH GIÁ VỐN)
+    // MANAGER: NHẬP KHO NGUYÊN LIỆU (TÍNH GIÁ VỐN)
     // ------------------------------------------------------------------
     public void importIngredient(String ingId, double amount, int shelfLifeDays, double totalBatchCost) {
 
@@ -191,7 +190,7 @@ public class InventoryService {
     }
 
     // ------------------------------------------------------------------
-    // 2. NGHIỆP VỤ MANAGER: CAN THIỆP XÓA LÔ (Khi nhập sai hoặc hàng hỏng)
+    // MANAGER: CAN THIỆP XÓA LÔ
     // ------------------------------------------------------------------
 
     // Xóa lô nguyên liệu
@@ -214,10 +213,9 @@ public class InventoryService {
         if (p instanceof TangibleProduct) {
             TangibleProduct tp = (TangibleProduct) p;
 
-            // Bạn cần thêm hàm removeBatch vào TangibleProduct tương tự như Ingredient nhé
             // boolean removed = tp.removeBatch(batchCode);
 
-            // Tạm thời dùng code xử lý trực tiếp list (nếu lười sửa TangibleProduct):
+            // Tạm thời dùng code xử lý trực tiếp list
             boolean removed = tp.getBatches().removeIf(b -> b.getBatchCode().equals(batchCode));
 
             if (removed) {
@@ -288,7 +286,6 @@ public class InventoryService {
     // 3. Cập nhật thông tin (Tên, Đơn vị...)
     public void updateIngredient(Ingredient ing) {
         // Vì ing là tham chiếu (reference) trong Map, nên sửa field của nó là Map tự cập nhật.
-        // Ta chỉ cần gọi save để ghi xuống file.
         saveData();
     }
 
@@ -323,7 +320,7 @@ public class InventoryService {
         }
     }
 
-    // --- [MỚI] QUẢN LÝ LÔ BÁNH (Product Batch) ---
+    // --- QUẢN LÝ LÔ BÁNH (Product Batch) ---
 
     // 1. Điều chỉnh số lượng lô bánh
     public void adjustProductBatchQuantity(String productId, String batchCode, int amount) {

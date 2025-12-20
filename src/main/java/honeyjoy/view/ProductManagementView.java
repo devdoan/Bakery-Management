@@ -268,7 +268,6 @@ public class ProductManagementView extends JFrame {
 
                 Cake cake;
                 if (productToEdit == null) {
-                    // --- THÊM MỚI ---
                     if (inventoryService.getProductById(txtId.getText()) != null) {
                         JOptionPane.showMessageDialog(dialog, "Mã ID đã tồn tại!");
                         return;
@@ -280,7 +279,6 @@ public class ProductManagementView extends JFrame {
 
                     inventoryService.addNewProduct(cake);
                 } else {
-                    // --- CẬP NHẬT ---
                     cake = (Cake) productToEdit;
                     cake.setName(txtName.getText()); // Cập nhật tên nếu có sửa
                     cake.setSellPrice(sellP);
@@ -368,8 +366,6 @@ public class ProductManagementView extends JFrame {
         row.add(btnRemove);
         container.add(row);
     }
-
-    // --- CÁC HÀM CÒN LẠI GIỮ NGUYÊN ---
 
     private void loadDataToTable() {
         tableModel.setRowCount(0);
@@ -640,7 +636,7 @@ public class ProductManagementView extends JFrame {
     }
 
     /*
-    // 2. HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
+    // HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
     private void saveImageToExternal(File srcFile, String productId) {
         try {
             // Tạo thư mục images nếu chưa có
@@ -662,7 +658,7 @@ public class ProductManagementView extends JFrame {
     }
 
      */
-    // 2. HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
+    // HÀM LƯU ẢNH (Lưu ra thư mục "images" bên cạnh file EXE)
     private void saveImageToExternal(File srcFile, String productId) {
         try {
             // Tạo thư mục images nếu chưa có

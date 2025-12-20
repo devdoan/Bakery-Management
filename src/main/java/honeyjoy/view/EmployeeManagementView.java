@@ -39,7 +39,7 @@ public class EmployeeManagementView extends JDialog {
         table = new JTable(model);
         table.setRowHeight(25);
 
-        // Chỉnh độ rộng cột cho đẹp
+        // Chỉnh độ rộng cột (có cách nào chỉnh theo tỉ lệ scale như css không? / cần tìm hiểu)
         table.getColumnModel().getColumn(0).setPreferredWidth(80);  // Mã NV
         table.getColumnModel().getColumn(1).setPreferredWidth(150); // Họ tên
         table.getColumnModel().getColumn(4).setPreferredWidth(200); // Địa chỉ
@@ -151,17 +151,17 @@ public class EmployeeManagementView extends JDialog {
         if (emp != null) {
             txtId.setEditable(false);
             txtId.setBackground(new Color(230,230,230));
-            // Thường username cũng không cho sửa, nhưng nếu bạn muốn sửa thì cứ để true
+            // Thường username cũng không cho sửa, nhưng nếu muốn sửa thì cứ để true
             // txtUser.setEditable(false);
         }
 
-        // Add rows (Helper function để code gọn)
+        // Add rows
         int y = 0;
         addFormRow(pnlForm, gbc, y++, "Mã Nhân Viên:", txtId);
         addFormRow(pnlForm, gbc, y++, "Họ và Tên:", txtName);
-        addFormRow(pnlForm, gbc, y++, "Tên Đăng Nhập:", txtUser); // <--- Mới
+        addFormRow(pnlForm, gbc, y++, "Tên Đăng Nhập:", txtUser);
         addFormRow(pnlForm, gbc, y++, "Số Điện Thoại:", txtPhone);
-        addFormRow(pnlForm, gbc, y++, "Địa Chỉ:", txtAddr);       // <--- Mới
+        addFormRow(pnlForm, gbc, y++, "Địa Chỉ:", txtAddr);
         addFormRow(pnlForm, gbc, y++, "Mật Khẩu Mới:", txtPass);
         addFormRow(pnlForm, gbc, y++, "Chức Vụ:", cboRole);
 
@@ -206,7 +206,7 @@ public class EmployeeManagementView extends JDialog {
                     employeeManager.addEmployee(newE);
                 } else {
                     // === CẬP NHẬT ===
-                    // Gọi hàm updateEmployee với đầy đủ 6 tham số (SỬA LỖI CHÍNH Ở ĐÂY)
+                    // Gọi hàm updateEmployee với đầy đủ 6 tham số (SỬA LỖI)
                     employeeManager.updateEmployee(id, name, user, phone, addr, pass, role);
                 }
 

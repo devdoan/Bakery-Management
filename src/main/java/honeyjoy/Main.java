@@ -1,10 +1,10 @@
 package honeyjoy;
 
-import com.formdev.flatlaf.FlatLightLaf; // <--- Thêm import này
+import com.formdev.flatlaf.FlatLightLaf;
 import honeyjoy.model.employee.Manager;
 import honeyjoy.service.EmployeeManager;
 import honeyjoy.service.InventoryService;
-import honeyjoy.view.LoginView; // <--- Thêm import này
+import honeyjoy.view.LoginView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,32 +21,32 @@ public class Main {
         System.out.println("=========================================");
         System.out.println("[System] Đang khởi động Backend...");
 
-        // 1. KHỞI ĐỘNG CÁC SERVICE (Load dữ liệu từ file JSON)
+        // KHỞI ĐỘNG CÁC SERVICE (Load dữ liệu từ file JSON)
         InventoryService inventoryService = new InventoryService();
         EmployeeManager employeeManager = new EmployeeManager();
 
         System.out.println("[System] Dữ liệu đã được nạp vào RAM.");
 
-        // 2. THIẾT LẬP LẦN ĐẦU (Chạy trong Console)
+        // THIẾT LẬP LẦN ĐẦU (Console)
         // Kiểm tra xem đã có tài khoản chủ cửa hàng chưa
         if (!employeeManager.hasEmployee(OWNER_ID)) {
             System.out.println("\n[Info] Chưa có tài khoản Chủ Cửa Hàng.");
             System.out.println("[Action] Vui lòng NHÌN VÀO CONSOLE để nhập thông tin thiết lập ban đầu:");
 
-            // Gọi hàm nhập liệu từ bàn phím (Code cũ của bạn)
+            // Gọi hàm nhập liệu từ bàn phím
             runConsoleSetup(employeeManager);
         } else {
             System.out.println("\n[Info] Đã tìm thấy tài khoản Chủ Cửa Hàng.");
         }
 
-        // 3. THÔNG BÁO HOÀN TẤT BACKEND
+        // THÔNG BÁO HOÀN TẤT BACKEND
         System.out.println("\n-----------------------------------------");
         System.out.println("[Success] BACKEND ĐÃ SẴN SÀNG!");
         System.out.println("Dữ liệu nhân viên và kho hàng đã được bảo toàn.");
         System.out.println("Đang mở giao diện đăng nhập...");
         System.out.println("-----------------------------------------");
 
-        // 4. KHỞI CHẠY GIAO DIỆN (PHẦN MỚI THÊM VÀO)
+        // KHỞI CHẠY GIAO DIỆN (PHẦN MỚI THÊM VÀO)
         try {
             // Setup giao diện đẹp FlatLaf
             FlatLightLaf.setup();
@@ -67,7 +67,7 @@ public class Main {
     }
 
     /**
-     * Hàm nhập liệu từ bàn phím (Console) để tạo Admin
+     * Hàm nhập liệu (Console) để tạo Admin
      */
     private static void runConsoleSetup(EmployeeManager empMgr) {
         Scanner scanner = new Scanner(System.in);

@@ -42,7 +42,7 @@ public class SalesView extends JFrame {
     private JPanel productGridPanel;
     private JLabel lblCartStatus;
 
-    private final OrderManager orderManager; // <--- Thêm biến này
+    private final OrderManager orderManager;
 
     public SalesView(Employee user, EmployeeManager empMgr, InventoryService invService) {
         this.currentUser = user;
@@ -67,7 +67,7 @@ public class SalesView extends JFrame {
 
     private void initComponents() {
         // =====================================================================
-        // 1. NAVBAR
+        // NAVBAR
         // =====================================================================
         JPanel navbar = new JPanel(new BorderLayout());
         navbar.setBackground(BRAND_COLOR);
@@ -157,7 +157,7 @@ public class SalesView extends JFrame {
             public void mouseEntered(MouseEvent e) { menuMain.doClick(); }
         });
 
-        // --- MENU TÀI KHOẢN (MỚI THÊM VÀO ĐỂ SỬA LỖI) ---
+        // --- MENU TÀI KHOẢN ---
         JMenu menuAccount = new JMenu("  TÀI KHOẢN (" + currentUser.getUsername() + ")  ");
         styleMenu(menuAccount);
 
@@ -180,7 +180,7 @@ public class SalesView extends JFrame {
         this.add(navbar, BorderLayout.NORTH);
 
         // =====================================================================
-        // 2. GRID SẢN PHẨM (CENTER) - ĐÃ CĂN CHỈNH ĐẸP HƠN
+        // 2. GRID SẢN PHẨM (CENTER)
         // =====================================================================
         productGridPanel = new JPanel();
         productGridPanel.setBackground(BG_COLOR);
@@ -240,7 +240,6 @@ public class SalesView extends JFrame {
         });
     }
 
-    // --- LOGIC ---
     private void loadProductsToGrid() {
         productGridPanel.removeAll();
         List<Product> products = inventoryService.getAllProducts();
@@ -346,16 +345,16 @@ public class SalesView extends JFrame {
         try {
             BufferedImage img = null;
 
-            // Lấy ID sản phẩm từ đường dẫn (Hơi thủ công nhưng giữ logic cũ của bạn)
+            // Lấy ID sản phẩm từ đường dẫn (Hơi thủ công)
             String fileName = imagePath.substring(imagePath.lastIndexOf("/") + 1); // CAKE_001.jpg
 
-            // 1. Kiểm tra thư mục "images" bên ngoài trước
+            // Kiểm tra thư mục "images" bên ngoài trước
             File externalFile = new File("images/" + fileName);
             if (externalFile.exists()) {
                 img = ImageIO.read(externalFile);
             }
 
-            // 2. Nếu không có, tìm trong Resource bên trong file EXE
+            // Nếu không có, tìm trong Resource bên trong file EXE
             if (img == null) {
                 URL internalUrl = getClass().getResource(imagePath);
                 if (internalUrl != null) {
@@ -363,7 +362,7 @@ public class SalesView extends JFrame {
                 }
             }
 
-            // 3. Resize ảnh
+            // Resize ảnh
             if (img != null) {
                 Image scaled = img.getScaledInstance(w, h, Image.SCALE_SMOOTH);
                 return new ImageIcon(scaled);
@@ -383,7 +382,7 @@ public class SalesView extends JFrame {
     }
 
     // =========================================================================
-    // INNER CLASS: PRODUCT CARD (THIẾT KẾ LẠI ĐẸP HƠN)
+    // INNER CLASS: PRODUCT CARD
     // =========================================================================
     private class ProductCard extends JPanel {
         private final Product product;
@@ -404,7 +403,7 @@ public class SalesView extends JFrame {
 
             int currentStock = (product instanceof TangibleProduct) ? ((TangibleProduct) product).getTotalStock() : 999;
 
-            // 1. ẢNH BÁNH (VUÔNG & TO)
+            // ẢNH BÁNH (VUÔNG & TO)
             JLabel lblImage = new JLabel();
             lblImage.setHorizontalAlignment(SwingConstants.CENTER);
             String imgPath = "/cakeAvatar/" + product.getId() + ".jpg";
@@ -417,7 +416,7 @@ public class SalesView extends JFrame {
             // Padding cho ảnh
             lblImage.setBorder(new EmptyBorder(15, 10, 5, 10));
 
-            // 2. THÔNG TIN (CENTER)
+            // THÔNG TIN (CENTER)
             JPanel infoPanel = new JPanel();
             infoPanel.setBackground(Color.WHITE);
             infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
@@ -442,7 +441,7 @@ public class SalesView extends JFrame {
             infoPanel.add(Box.createVerticalStrut(3));
             infoPanel.add(lblStock);
 
-            // 3. CONTROLS (BOTTOM)
+            // CONTROLS (BOTTOM)
             JPanel controlPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 10));
             controlPanel.setBackground(Color.WHITE);
 

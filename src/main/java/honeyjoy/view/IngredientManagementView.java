@@ -24,7 +24,7 @@ public class IngredientManagementView extends JFrame {
     private JTable table;
     private JTextField txtSearch;
 
-    // Màu chủ đạo (Xanh lá)
+    // Màu chủ đạo (Để RGB thì dễ hình dung màu hơn HEX, bộ in màu của Intellij không gợi ý HẼ)
     private static final Color THEME_COLOR = Color.decode("#d72638");
 
     public IngredientManagementView(InventoryService invService) {
@@ -44,7 +44,7 @@ public class IngredientManagementView extends JFrame {
     }
 
     private void initComponents() {
-        // --- 1. HEADER ---
+        // --- HEADER ---
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(THEME_COLOR);
         headerPanel.setBorder(new EmptyBorder(15, 20, 15, 20));
@@ -68,7 +68,7 @@ public class IngredientManagementView extends JFrame {
         headerPanel.add(txtSearch, BorderLayout.EAST);
         this.add(headerPanel, BorderLayout.NORTH);
 
-        // --- 2. TABLE ---
+        // --- TABLE ---
         String[] columnNames = {"Mã NL", "Tên Nguyên Liệu", "Đơn Vị", "Tồn Kho Hiện Tại"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
@@ -85,7 +85,7 @@ public class IngredientManagementView extends JFrame {
         scrollPane.setBorder(new EmptyBorder(10, 10, 10, 10));
         this.add(scrollPane, BorderLayout.CENTER);
 
-        // --- 3. TOOLBAR BUTTONS ---
+        // --- TOOLBAR BUTTONS ---
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 15));
         bottomPanel.setBackground(Color.WHITE);
 
@@ -137,7 +137,7 @@ public class IngredientManagementView extends JFrame {
         btnDelete.addActionListener(e -> handleDelete());
     }
 
-    // --- LOGIC LOAD DATA ---
+    // --- HÀM LOAD DATA ---
     private void loadDataToTable() {
         tableModel.setRowCount(0);
         List<Ingredient> ingredients = inventoryService.getAllIngredients();
@@ -179,7 +179,7 @@ public class IngredientManagementView extends JFrame {
     }
 
     // =========================================================================
-    // DIALOG 1: EDITOR (THÊM / SỬA THÔNG TIN CƠ BẢN)
+    // EDITOR (THÊM / SỬA THÔNG TIN CƠ BẢN)
     // =========================================================================
     private void showEditorDialog(Ingredient ingEdit) {
         JDialog dialog = new JDialog(this, (ingEdit == null) ? "Thêm Nguyên Liệu Mới" : "Sửa Nguyên Liệu", true);
@@ -251,7 +251,7 @@ public class IngredientManagementView extends JFrame {
     }
 
     // =========================================================================
-    // DIALOG 2: NHẬP KHO (IMPORT STOCK)
+    // NHẬP KHO (IMPORT STOCK)
     // =========================================================================
     private void showImportDialog(Ingredient ing) {
         JDialog dialog = new JDialog(this, "Nhập Kho: " + ing.getName(), true);
@@ -307,7 +307,7 @@ public class IngredientManagementView extends JFrame {
     }
 
     // =========================================================================
-    // DIALOG 3: QUẢN LÝ LÔ (ĐÃ CÓ TÍNH NĂNG SỬA HẠN SỬ DỤNG)
+    // QUẢN LÝ LÔ (ĐÃ CÓ TÍNH NĂNG SỬA HẠN SỬ DỤNG)
     // =========================================================================
     private void showBatchManagementDialog(Ingredient ing) {
         JDialog dialog = new JDialog(this, "Chi Tiết Lô Hàng: " + ing.getName(), true);
@@ -336,7 +336,7 @@ public class IngredientManagementView extends JFrame {
         JButton btnDeleteBatch = new JButton("Xóa Lô Này");
         styleButton(btnDeleteBatch, new Color(192, 57, 43)); // Đỏ
 
-        // [MỚI] Nút Sửa Hạn Sử Dụng
+        // Nút Sửa Hạn Sử Dụng
         JButton btnEditDate = new JButton("Sửa Hạn Sử Dụng");
         styleButton(btnEditDate, new Color(142, 68, 173)); // Tím
 
@@ -348,7 +348,7 @@ public class IngredientManagementView extends JFrame {
         pnlActions.add(btnAdjust);
         dialog.add(pnlActions, BorderLayout.SOUTH);
 
-        // -- 1. Xóa Lô --
+        // -- Xóa Lô --
         btnDeleteBatch.addActionListener(e -> {
             int row = batchTable.getSelectedRow();
             if (row < 0) {
@@ -364,7 +364,7 @@ public class IngredientManagementView extends JFrame {
             }
         });
 
-        // -- 2. [MỚI] Sửa Hạn Sử Dụng --
+        // -- Sửa Hạn Sử Dụng --
         btnEditDate.addActionListener(e -> {
             int row = batchTable.getSelectedRow();
             if (row < 0) {
@@ -402,7 +402,7 @@ public class IngredientManagementView extends JFrame {
             }
         });
 
-        // -- 3. Điều Chỉnh Số Lượng --
+        // -- Điều Chỉnh Số Lượng --
         btnAdjust.addActionListener(e -> {
             int row = batchTable.getSelectedRow();
             if (row < 0) {

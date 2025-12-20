@@ -25,25 +25,25 @@ public class BillPrinter {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
 
-            // 1. HEADER (Cửa hàng)
+            // HEADER (Cửa hàng)
             sb.append("\n");
             centerText(sb, "HONEYJOY BAKERY & COFFEE");
             centerText(sb, "279 Đ. Nguyễn Tri Phương, Phường Diên Hồng, HCM");
             centerText(sb, "Hotline: 0866 966 834");
             sb.append(SEPARATOR);
 
-            // 2. THÔNG TIN CHUNG
+            // THÔNG TIN CHUNG
             sb.append(String.format("Ngày: %-25s\n", order.getOrderDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))));
             sb.append(String.format("Thu ngân: %-25s\n", sellerName));
             sb.append(String.format("Mã Đơn: %-25s\n", order.getOrderId()));
             sb.append(DASH_LINE);
 
-            // 3. THÔNG TIN KHÁCH HÀNG
+            // THÔNG TIN KHÁCH HÀNG
             sb.append(String.format("Khách hàng: %s\n", order.getCustomerName()));
             sb.append(String.format("SĐT:        %s\n", order.getCustomerPhone()));
             sb.append(SEPARATOR);
 
-            // 4. DANH SÁCH SẢN PHẨM (Format dạng bảng)
+            // DANH SÁCH SẢN PHẨM (Format dạng bảng)
             // Cột: Tên (20) | SL (4) | Đơn Giá (10) | Thành Tiền (12)
             sb.append(String.format("%-18s %4s %10s %12s\n", "Tên món", "SL", "Đơn Giá", "T.Tiền"));
             sb.append(DASH_LINE);
@@ -62,8 +62,7 @@ public class BillPrinter {
             }
             sb.append(SEPARATOR);
 
-            // 5. TỔNG KẾT
-            // Giả sử có giảm giá hoặc VAT (ở đây tạm để 0)
+            // TỔNG KẾT
             sb.append(String.format("%-34s %12s\n", "Tổng tiền hàng:", formatMoney(order.getFinalTotal())));
             sb.append(String.format("%-34s %12s\n", "Chiết khấu:", "0"));
             sb.append(DASH_LINE);
@@ -72,7 +71,7 @@ public class BillPrinter {
             sb.append(String.format("%-25s %21s\n", "THANH TOÁN:", formatMoney(order.getFinalTotal()) + " VND"));
             sb.append("\n");
 
-            // 6. QR CODE (ASCII ART GIẢ LẬP)
+            // 6. QR CODE (ASCII ART)
             centerText(sb, "QUÉT MÃ ĐỂ TÍCH ĐIỂM / TRA CỨU");
             drawAsciiQRCode(sb, order.getOrderId());
 
@@ -105,6 +104,7 @@ public class BillPrinter {
     }
 
     // Hàm vẽ QR Code giả bằng ký tự
+    // Xem xét sự khác biệt giữa txt trên intellij và Notepad, chứ thấy vẽ notepad hơi xấu rồi đấy :V
     private static void drawAsciiQRCode(StringBuilder sb, String data) {
         sb.append("      ██████████████████████████\n");
         sb.append("      ██                      ██\n");

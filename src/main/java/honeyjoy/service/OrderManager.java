@@ -64,16 +64,14 @@ public class OrderManager {
 
             System.out.println("Đơn hàng " + orderId + " giao thất bại.");
 
-            // LOGIC QUAN TRỌNG: CÓ NHẬP LẠI KHO KHÔNG?
-            // Với tiệm bánh: Mặc định là KHÔNG nhập lại (Hủy bỏ bánh).
-            // Code dừng ở đây, không gọi inventoryService.addProductStock().
-            // Tiền hàng coi như mất (Loss).
+            // NẾU KHÔNG BÁN ĐƯỢC HÀNG DO ĐƠN BỊ HỦY THÌ BỎ ĐƠN LUÔN, KHÔNG BỎ LẠI VÀO KHO, COI NHƯ TIỀN MẤT
+            // SỢ GIẢM CHẤT LƯỢNG DO QUÁ TRÌNH VẬN CHUYỂN, VV
 
             saveOrders();
         }
     }
 
-    // 3. TÍNH DOANH THU (Để làm báo cáo sau này)
+    // TÍNH DOANH THU
     public double calculateRevenue(LocalDate date) {
         double total = 0;
         for (Order order : orders) {
@@ -90,8 +88,6 @@ public class OrderManager {
         return orders.stream().filter(o -> o.getOrderId().equals(id)).findFirst().orElse(null);
     }
 
-    // Lưu ý: Lưu file Order có tính đa hình (InStore/Online) cũng cần tách file hoặc dùng Adapter
-    // Để đơn giản, bạn có thể lưu chung 1 file nếu cấu hình Gson tốt, hoặc tách 2 file như Employee.
     private void saveOrders() {
         // Tạm thời lưu chung, bạn tự tách file nếu cần nhé
         JsonFileHandler.saveToFile(orders, ORDER_FILE);
@@ -111,7 +107,7 @@ public class OrderManager {
         }
     }
 
-    // --- [MỚI] TÌM TÊN KHÁCH HÀNG THEO SĐT (LẤY ĐƠN MỚI NHẤT) ---
+    // --- TÌM TÊN KHÁCH HÀNG THEO SĐT (LẤY ĐƠN MỚI NHẤT) ---
     public String getLatestCustomerNameByPhone(String phone) {
         if (phone == null || phone.isEmpty()) return "";
 
@@ -137,15 +133,15 @@ public class OrderManager {
         return ""; // Không tìm thấy
     }
 
-    // --- [MỚI] TÍNH TOÁN DOANH THU ---
+    // --- TÍNH TOÁN DOANH THU ---
     public RevenueReport getRevenueReport(LocalDate fromDate, LocalDate toDate, String employeeId) {
         RevenueReport report = new RevenueReport();
 
         for (Order order : orders) {
-            // 1. Chỉ tính đơn đã bán thành công
+            // Chỉ tính đơn đã bán thành công
             if (order.getStatus() == OrderStatus.CANCELLED) continue;
 
-            // 2. [QUAN TRỌNG] Lọc theo khoảng thời gian
+            // Lọc theo khoảng thời gian
             LocalDate orderDate = order.getOrderDate().toLocalDate();
 
             // Nếu ngày đơn < ngày bắt đầu HOẶC ngày đơn > ngày kết thúc -> Bỏ qua

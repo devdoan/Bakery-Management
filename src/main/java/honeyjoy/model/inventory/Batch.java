@@ -19,16 +19,16 @@ public class Batch {
         this.currentQty = initialQty;
     }
 
-    // --- LOGIC MỚI: Trừ kho khi bán hàng ---
+    // --- Trừ kho khi bán hàng ---
     // Trả về số lượng thực tế trừ được (để hỗ trợ FIFO bên Product)
     public int deduct(int amountNeeded) {
         if (amountNeeded < 0) {
             throw new IllegalArgumentException("Số lượng trừ không thể âm!");
         }
 
-        // Chỉ trừ nếu chưa hết hạn (Logic an toàn)
+        // Chỉ trừ nếu chưa hết hạn
         if (isExpired()) {
-            // Tùy chọn: Có thể throw exception hoặc return 0 để báo hiệu lô này hỏng
+            //  return 0 để báo hiệu lô này hỏng
             return 0;
         }
 
@@ -51,13 +51,13 @@ public class Batch {
         return currentQty <= 0;
     }
 
-    // 1. Điều chỉnh số lượng (+/-)
+    // Điều chỉnh số lượng
     public void adjustQuantity(int amount) {
         this.currentQty += amount;
         if (this.currentQty < 0) this.currentQty = 0;
     }
 
-    // 2. Sửa hạn sử dụng
+    // Sửa hạn sử dụng
     public void setExpDate(LocalDate newDate) {
         this.expDate = newDate;
     }

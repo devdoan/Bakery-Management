@@ -49,7 +49,7 @@ public class RevenueView extends JDialog {
     }
 
     private void initComponents() {
-        // --- 1. HEADER: BỘ LỌC (Thiết kế 2 dòng cho gọn) ---
+        // --- HEADER: BỘ LỌC (Thiết kế 2 dòng cho gọn) ---
         JPanel pnlFilterContainer = new JPanel(new GridLayout(2, 1));
         pnlFilterContainer.setBorder(BorderFactory.createMatteBorder(0,0,1,0, Color.LIGHT_GRAY));
 
@@ -101,7 +101,7 @@ public class RevenueView extends JDialog {
         pnlFilterContainer.add(pnlAction);
         add(pnlFilterContainer, BorderLayout.NORTH);
 
-        // --- 2. CENTER: BẢNG CHI TIẾT ---
+        // --- CENTER: BẢNG CHI TIẾT ---
         String[] cols = {"Tên Sản Phẩm", "Số Lượng Bán","Đơn Giá", "Doanh Thu (VND)"};
         tableModel = new DefaultTableModel(cols, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
@@ -121,7 +121,7 @@ public class RevenueView extends JDialog {
         scroll.setBorder(BorderFactory.createTitledBorder("Chi tiết bán hàng trong khoảng thời gian chọn"));
         add(scroll, BorderLayout.CENTER);
 
-        // --- 3. BOTTOM: TỔNG KẾT ---
+        // --- BOTTOM: TỔNG KẾT ---
         JPanel pnlTotal = new JPanel(new GridLayout(1, 2));
         pnlTotal.setBackground(Color.decode("#fdfefe"));
         pnlTotal.setBorder(new EmptyBorder(15, 20, 15, 20));
@@ -139,12 +139,12 @@ public class RevenueView extends JDialog {
         add(pnlTotal, BorderLayout.SOUTH);
     }
 
-    // --- LOGIC TẢI DỮ LIỆU ---
+    // --- TẢI DỮ LIỆU ---
     private void loadRevenueData() {
         try {
-            // 1. Lấy ngày BẮT ĐẦU
+            // Lấy ngày BẮT ĐẦU
             LocalDate fromDate = getDateFromCombo(cboFromDay, cboFromMonth, cboFromYear);
-            // 2. Lấy ngày KẾT THÚC
+            // Lấy ngày KẾT THÚC
             LocalDate toDate = getDateFromCombo(cboToDay, cboToMonth, cboToYear);
 
             // Kiểm tra logic ngày
@@ -153,14 +153,14 @@ public class RevenueView extends JDialog {
                 return;
             }
 
-            // 3. Lấy nhân viên
+            // Lấy nhân viên
             EmployeeOption empOpt = (EmployeeOption) cboEmployee.getSelectedItem();
             String empId = empOpt != null ? empOpt.id : "ALL";
 
-            // 4. Gọi OrderManager tính toán (Hàm mới nhận 2 ngày)
+            // Gọi OrderManager tính toán (Hàm mới nhận 2 ngày)
             RevenueReport report = orderManager.getRevenueReport(fromDate, toDate, empId);
 
-            // 5. Hiển thị dữ liệu
+            // Hiển thị dữ liệu
             tableModel.setRowCount(0);
             for (Map.Entry<String, double[]> entry : report.productDetails.entrySet()) {
                 String prodName = entry.getKey();

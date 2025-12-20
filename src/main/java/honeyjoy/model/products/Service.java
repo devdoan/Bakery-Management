@@ -12,3 +12,4 @@ public class Service extends Product {
         return "Lần/Vé";
     }
 }
+// Class này nếu rảnh phát triển sau, chưa cần dùng đâu

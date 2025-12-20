@@ -91,7 +91,7 @@ public class LoginView extends JFrame {
         leftContent.add(Box.createVerticalStrut(20)); // Khoảng cách Logo và chữ
         leftContent.add(lblSlogan);
 
-        // Add Content vào Panel Trái (Dùng GridBag để căn giữa tuyệt đối theo chiều dọc)
+        // Add Content vào Panel Trái (GridBag để căn giữa tuyệt đối theo chiều dọc)
         leftPanel.setLayout(new GridBagLayout());
         leftPanel.add(leftContent);
 
@@ -116,22 +116,21 @@ public class LoginView extends JFrame {
         formContainer.setLayout(new BoxLayout(formContainer, BoxLayout.Y_AXIS));
         formContainer.setBorder(new EmptyBorder(20, 20, 20, 20));
 
-        // 1. Tiêu đề form (Optional - để cho đẹp)
+        // Tiêu đề form (Optional - để cho đẹp)
         JLabel lblLoginTitle = new JLabel("ĐĂNG NHẬP");
         lblLoginTitle.setFont(new Font("Segoe UI", Font.BOLD, 28));
         lblLoginTitle.setForeground(BRAND_COLOR);
         lblLoginTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // 2. Username Field
+        // Username Field
         JLabel lblUser = new JLabel("Tên đăng nhập");
         lblUser.setFont(FONT_PLAIN);
         lblUser.setAlignmentX(Component.CENTER_ALIGNMENT); // Căn giữa label
-        // Để căn lề trái cho label đẹp hơn thì cần bọc trong panel, nhưng ở đây căn giữa theo yêu cầu
 
         txtUsername = new JTextField();
         styleTextField(txtUsername, "Tên đăng nhập");
 
-        // 3. Password Field
+        // Password Field
         JLabel lblPass = new JLabel("Mật khẩu");
         lblPass.setFont(FONT_PLAIN);
         lblPass.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -141,7 +140,7 @@ public class LoginView extends JFrame {
         txtPassword.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true; arc: 10;");
         txtPassword.setMargin(new Insets(5, 10, 5, 10));
 
-        // 4. Button Login
+        // Button Login
         btnLogin = new JButton("Đăng nhập");
         btnLogin.setFont(FONT_BOLD);
         btnLogin.setForeground(Color.WHITE);
@@ -211,7 +210,7 @@ public class LoginView extends JFrame {
         });
     }
 
-    // --- LOGIC XỬ LÝ ĐĂNG NHẬP ---
+    // --- XỬ LÝ ĐĂNG NHẬP ---
     private void handleLogin() {
         String user = txtUsername.getText();
         String pass = new String(txtPassword.getPassword());

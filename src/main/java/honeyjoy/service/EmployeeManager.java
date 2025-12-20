@@ -21,11 +21,11 @@ public class EmployeeManager {
     }
 
     private void loadData() {
-        // 1. Load Cashiers
+        // Load Cashiers
         List<Cashier> cashiers = JsonFileHandler.loadFromFile(CASHIER_FILE, new TypeToken<List<Cashier>>(){}.getType());
         if (cashiers != null) this.employees.addAll(cashiers);
 
-        // 2. Load Managers
+        // Load Managers
         List<Manager> managers = JsonFileHandler.loadFromFile(MANAGER_FILE, new TypeToken<List<Manager>>(){}.getType());
         if (managers != null) this.employees.addAll(managers);
     }
@@ -54,7 +54,7 @@ public class EmployeeManager {
         }
         // Kiểm tra trùng Username (Bảo mật)
         if (findByUsername(emp.getId()) != null) { // Lưu ý: Logic này đang check ID, cần sửa thành check username nếu getter có sẵn public
-            // Để đơn giản tạm thời check ID, bạn nên thêm getter getUsername() public ở Employee
+            // Để đơn giản tạm thời check ID, nên thêm getter getUsername() public ở Employee
         }
 
         this.employees.add(emp);
@@ -90,17 +90,17 @@ public class EmployeeManager {
         return String.format("%s%05d", prefix, nextId);
     }
 
-    // Nghiệp vụ Manager: Thêm nhân viên mới
+    // Manager: Thêm nhân viên mới
     public void createCashier(String name, String user, String pass, String phone, String addr) {
-        // 1. Kiểm tra trùng Username
+        // Kiểm tra trùng Username
         if (findByUsername(user) != null) {
             throw new RuntimeException("Tên đăng nhập '" + user + "' đã tồn tại!");
         }
 
-        // 2. Tự động sinh ID mới
+        // Tự động sinh ID mới
         String newId = generateNextCashierId();
 
-        // 3. Tạo nhân viên
+        // Tạo nhân viên
         Cashier newEmp = new Cashier(newId, name, user, pass);
         newEmp.setPhoneNumber(phone);
         newEmp.setAddress(addr);
@@ -115,7 +115,7 @@ public class EmployeeManager {
         System.out.println("---------------------------------------------");
     }
 
-    // 2. CẬP NHẬT THÔNG TIN NHÂN VIÊN (Sửa hồ sơ)
+    // CẬP NHẬT THÔNG TIN NHÂN VIÊN (Sửa hồ sơ)
     public void updateEmployeeInfo(String empId, String newName, String newPhone, String newAddr) {
         Employee emp = findById(empId);
         if (emp == null) throw new RuntimeException("Không tìm thấy nhân viên!");
@@ -129,7 +129,7 @@ public class EmployeeManager {
         System.out.println("Đã cập nhật hồ sơ cho: " + empId);
     }
 
-    // 3. CẬP NHẬT MẬT KHẨU (Cho nhân viên quên pass)
+    // CẬP NHẬT MẬT KHẨU (Cho nhân viên quên pass)
     public void resetPassword(String empId, String newPass) {
         Employee emp = findById(empId);
         if (emp != null) {
@@ -139,7 +139,7 @@ public class EmployeeManager {
         }
     }
 
-    // 4. XÓA NHÂN VIÊN (SA THẢI) - CÓ BẢO VỆ ADMIN
+    // XÓA NHÂN VIÊN - CÓ BẢO VỆ ADMIN
     public void fireEmployee(String currentAdminId, String targetId) {
         Employee target = findById(targetId);
         if (target == null) throw new RuntimeException("Không tìm thấy NV!");
@@ -149,7 +149,7 @@ public class EmployeeManager {
             throw new RuntimeException("Bạn không thể tự xóa tài khoản của mình!");
         }
 
-        // BẢO VỆ: Chỉ có tài khoản "admin" gốc (hoặc ID cụ thể của bạn) mới không bị xóa
+        // BẢO VỆ: Chỉ có tài khoản "admin" gốc (hoặc ID cụ thể) mới không bị xóa
         // Ví dụ: ID của bạn là "ADMIN_OWNER"
         if (target.getId().equals("ADMIN_OWNER")) {
             throw new RuntimeException("Đây là tài khoản Chủ cửa hàng, không thể xóa!");
@@ -173,7 +173,7 @@ public class EmployeeManager {
         return employees.stream().filter(e -> e.getId().equals(id)).findFirst().orElse(null);
     }
 
-    // Helper check trùng username
+    // check trùng username
     private Employee findByUsername(String username) {
         return employees.stream()
                 .filter(e -> e.getUsername().equalsIgnoreCase(username))
@@ -197,7 +197,7 @@ public class EmployeeManager {
         Employee target = findById(id);
         if (target == null) throw new RuntimeException("Không tìm thấy nhân viên: " + id);
 
-        // 1. Xử lý đổi tên đăng nhập (Kiểm tra trùng)
+        // Xử lý đổi tên đăng nhập (Kiểm tra trùng)
         // Nếu tên mới KHÁC tên cũ -> Thì mới kiểm tra xem có ai dùng chưa
         if (!target.getUsername().equals(newUsername)) {
             if (findByUsername(newUsername) != null) {
@@ -206,7 +206,7 @@ public class EmployeeManager {
             target.setUsername(newUsername); // Cập nhật tên mới
         }
 
-        // 2. Cập nhật thông tin khác
+        // ập nhật thông tin khác
         target.setName(newName);
         target.setPhoneNumber(newPhone);
         target.setAddress(newAddr);
@@ -215,7 +215,7 @@ public class EmployeeManager {
             target.setPassword(newPass);
         }
 
-        // 3. Xử lý ĐỔI CHỨC VỤ
+        // Xử lý ĐỔI CHỨC VỤ
         boolean isCurrentManager = target instanceof Manager;
         boolean wantBeManager = newRole.equalsIgnoreCase("MANAGER");
 
@@ -223,7 +223,7 @@ public class EmployeeManager {
             this.employees.remove(target);
 
             Employee newEmp;
-            // Lấy username/password hiện tại (đã được cập nhật ở trên)
+            // Lấy username/password hiện tại
             String currentUsername = target.getUsername();
             String currentPassword = target.getPassword();
 
@@ -244,12 +244,9 @@ public class EmployeeManager {
     }
 
     public void deleteEmployee(String id) {
-        // Gọi lại hàm fireEmployee cũ, hoặc viết logic xóa đơn giản
-        // Ở đây ta truyền "ADMIN_SYSTEM" để giả lập admin đang xóa
         try {
             fireEmployee("ADMIN_SYSTEM", id);
         } catch (RuntimeException e) {
-            // Nếu hàm fireEmployee báo lỗi (VD: không tìm thấy), ta ném tiếp lỗi ra ngoài
             throw e;
         }
     }

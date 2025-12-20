@@ -9,7 +9,7 @@ public class Ingredient {
     private String id; // Mã nguyên liệu
     private String name; // Tên
     private String unit; // Đơn vị tính (kg, lit, quả,...)
-    //private double stockQty; // Số lượng tồn kho hiện tại --> (thay đổi xuống dòng code dưới)
+    //private double stockQty; // Số lượng tồn kho hiện tại
     // Thay vì 1 biến double, ta dùng List các lô hàng
     private List<IngredientBatch> batches;
 
@@ -22,9 +22,8 @@ public class Ingredient {
         this.batches = new ArrayList<>();
     }
 
-    // 1. NHẬP KHO: Tạo lô mới thêm vào danh sách
+    // NHẬP KHO: Tạo lô mới thêm vào danh sách
     public void importStock(String batchCode, double amount, int shelfLifeDays, double totalImportCost) {
-        // Truyền ID và Name của nguyên liệu vào Batch để phục vụ báo cáo sau này
         IngredientBatch newBatch = new IngredientBatch(
                 batchCode,
                 this.id,    // <--- Truyền ID cha xuống con
@@ -40,7 +39,7 @@ public class Ingredient {
         this.batches.sort(Comparator.comparing(IngredientBatch::getExpDate));
     }
 
-    // 2. XUẤT KHO (Logic FIFO - Khó nhất)
+    // XUẤT KHO (Logic FIFO)
     // Tự động tìm lô cũ nhất để trừ
     public boolean deductStock(double amountNeeded) {
         // Kiểm tra tổng tồn kho có đủ không trước
