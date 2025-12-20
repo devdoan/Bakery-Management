@@ -75,4 +75,7 @@ public abstract class Product implements ISellable {
     }
 
     public ProductType getType() { return type; }
+
+    // Setter
+    public void setName(String name) {this.name = name;}
 }

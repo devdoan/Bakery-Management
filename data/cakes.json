@@ -87,5 +87,18 @@
       "bot": 0.1,
       "trung": 4.0
     }
+  },
+  {
+    "flavor": "chocolate",
+    "size": "Vừa",
+    "productBatches": [],
+    "id": "donut",
+    "name": "Bánh Donut",
+    "basePrice": 0.0,
+    "sellPrice": 55000.0,
+    "type": "CAKE",
+    "recipe": {
+      "bot": 0.09999999999999999
+    }
   }
 ]

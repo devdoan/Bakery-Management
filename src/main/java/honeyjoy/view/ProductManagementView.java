@@ -149,11 +149,11 @@ public class ProductManagementView extends JFrame {
     }
 
     // =========================================================================
-    // DIALOG 1: EDITOR (ĐÃ LOẠI BỎ GIÁ VỐN)
+    // DIALOG 1: EDITOR
     // =========================================================================
     private void showProductEditor(Product productToEdit) {
         JDialog dialog = new JDialog(this, (productToEdit == null) ? "Tạo Bánh Mới" : "Sửa Thông Tin Bánh", true);
-        dialog.setSize(1000, 600); // Thu gọn chiều cao vì bớt trường
+        dialog.setSize(1000, 600);
         dialog.setLocationRelativeTo(this);
         dialog.setLayout(new BorderLayout());
 
@@ -176,26 +176,24 @@ public class ProductManagementView extends JFrame {
 
         if (productToEdit != null) updateImagePreview("/cakeAvatar/" + productToEdit.getId() + ".jpg");
 
-        // Form (Đã xóa Giá Vốn)
+        // Form
         JPanel formPanel = new JPanel(new GridBagLayout());
         formPanel.setBorder(BorderFactory.createTitledBorder("Thông Tin Chi Tiết"));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(8, 5, 8, 5); // Tăng khoảng cách dòng cho thoáng
+        gbc.insets = new Insets(8, 5, 8, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         JTextField txtId = new JTextField();
         JTextField txtName = new JTextField();
         JTextField txtFlavor = new JTextField();
         JComboBox<String> cboSize = new JComboBox<>(new String[]{"Nhỏ", "Vừa", "Lớn", "Đặc Biệt"});
-
-        // Chỉ còn trường Giá Bán
         JTextField txtSellPrice = new JTextField();
 
         if (productToEdit != null) {
             txtId.setText(productToEdit.getId());
             txtId.setEditable(false);
             txtName.setText(productToEdit.getName());
-            txtSellPrice.setText(String.valueOf(productToEdit.getSellPrice()));
+            txtSellPrice.setText(String.format("%.0f", productToEdit.getSellPrice())); // Hiển thị giá không có số thập phân thừa
             if (productToEdit instanceof Cake) {
                 txtFlavor.setText(((Cake) productToEdit).getFlavor());
                 cboSize.setSelectedItem(((Cake) productToEdit).getSize());
@@ -247,6 +245,7 @@ public class ProductManagementView extends JFrame {
         styleButton(btnSave, BRAND_COLOR);
         btnSave.setPreferredSize(new Dimension(200, 50));
 
+        // --- XỬ LÝ LƯU ---
         btnSave.addActionListener(e -> {
             try {
                 if (txtId.getText().isEmpty() || txtName.getText().isEmpty()) {
@@ -254,24 +253,39 @@ public class ProductManagementView extends JFrame {
                     return;
                 }
 
-                double baseP = 0; // MẶC ĐỊNH GIÁ VỐN = 0
-                double sellP = Double.parseDouble(txtSellPrice.getText());
+                double baseP = 0; // Giá vốn mặc định 0
+                double sellP = 0;
+
+                try {
+                    sellP = Double.parseDouble(txtSellPrice.getText());
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(dialog, "Giá bán phải là số hợp lệ!");
+                    return;
+                }
 
                 if (selectedImageFile != null) saveImageToResources(selectedImageFile, txtId.getText());
 
                 Cake cake;
                 if (productToEdit == null) {
+                    // --- THÊM MỚI ---
                     if (inventoryService.getProductById(txtId.getText()) != null) {
                         JOptionPane.showMessageDialog(dialog, "Mã ID đã tồn tại!");
                         return;
                     }
                     cake = new Cake(txtId.getText(), txtName.getText(), baseP, txtFlavor.getText(), cboSize.getSelectedItem().toString());
+
+                    // [QUAN TRỌNG] Gán giá bán từ ô nhập vào đối tượng mới tạo
+                    cake.setSellPrice(sellP);
+
                     inventoryService.addNewProduct(cake);
                 } else {
+                    // --- CẬP NHẬT ---
                     cake = (Cake) productToEdit;
+                    cake.setName(txtName.getText()); // Cập nhật tên nếu có sửa
                     cake.setSellPrice(sellP);
                 }
 
+                // Cập nhật công thức
                 cake.getRecipe().clear();
                 for (Component comp : recipeContainer.getComponents()) {
                     if (comp instanceof JPanel) {
