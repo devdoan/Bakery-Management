@@ -131,14 +131,14 @@ public class SalesView extends JFrame {
             JMenuItem itemImport = new JMenuItem("Nhập Kho Nguyên Liệu");
             itemImport.addActionListener(e -> new IngredientManagementView(inventoryService));
 
-            JMenuItem itemProduce = new JMenuItem("Lập Lệnh Sản Xuất Bánh");
-            itemProduce.addActionListener(e -> showFeature("Sản Xuất"));
+            //JMenuItem itemProduce = new JMenuItem("Lập Lệnh Sản Xuất Bánh");
+            //itemProduce.addActionListener(e -> showFeature("Sản Xuất"));
 
             menuMain.add(itemStaff);
             menuMain.addSeparator();
             menuMain.add(itemProduct);
             menuMain.add(itemImport);
-            menuMain.add(itemProduce);
+            //menuMain.add(itemProduce);
             menuMain.addSeparator();
         }
 
@@ -147,9 +147,9 @@ public class SalesView extends JFrame {
         menuMain.add(itemRevenue);
 
         menuMain.addSeparator();
-        JMenuItem itemLogout = new JMenuItem("Đăng Xuất / Thoát");
-        itemLogout.addActionListener(e -> dispose());
-        menuMain.add(itemLogout);
+        //JMenuItem itemLogout = new JMenuItem("Đăng Xuất / Thoát");
+        //itemLogout.addActionListener(e -> dispose());
+        //menuMain.add(itemLogout);
 
         menuMain.addMouseListener(new MouseAdapter() {
             @Override
