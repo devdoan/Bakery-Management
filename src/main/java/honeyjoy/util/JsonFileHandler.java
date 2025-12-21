@@ -46,4 +46,11 @@ public class JsonFileHandler {
             return null; // Trả về null để chương trình tự tạo list mới, không bị crash
         }
     }
+
+    public static void ensureDataDirectoryExists() {
+        java.io.File dir = new java.io.File("data");
+        if (!dir.exists()) {
+            dir.mkdirs(); // Tự tạo thư mục data nếu chưa có
+        }
+    }
 }

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "148473b6-d827-41af-9d5f-7977fdadfcc2",
+    "senderId": "ADMIN_OWNER",
+    "senderName": "Doan Nhat An",
+    "receiverIds": [
+      "CASHIER_00001"
+    ],
+    "content": "Nhớ lau nhà khi bắt đầu ca làm nhé em!",
+    "createdDate": "2025-12-22T00:01:20.021609600",
+    "readStatus": {
+      "CASHIER_00001": false
+    },
+    "deletedStatus": {
+      "CASHIER_00001": "2025-12-22T00:04:08.313619600"
+    },
+    "x": 925,
+    "y": 464,
+    "colorHex": "#f1c40f"
+  },
+  {
+    "id": "66a6aaf3-5cce-4bba-9927-58d1c105d984",
+    "senderId": "CASHIER_00001",
+    "senderName": "Võ Hoàng Phi Oanh",
+    "receiverIds": [
+      "ADMIN_OWNER"
+    ],
+    "content": "Khi nào anh thuê thêm người vậy?",
+    "createdDate": "2025-12-22T00:03:29.223339400",
+    "readStatus": {
+      "ADMIN_OWNER": false
+    },
+    "deletedStatus": {
+      "ADMIN_OWNER": "2025-12-22T00:10:23.123855900"
+    },
+    "x": 805,
+    "y": 200,
+    "colorHex": "#f1c40f"
+  }
+]
