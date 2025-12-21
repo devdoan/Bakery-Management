@@ -91,8 +91,12 @@ public class SalesView extends JFrame {
         this.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
-                // Trừ đi insets (viền cửa sổ) nếu cần, hoặc set full bounds
-                mainContentPanel.setBounds(0, 0, getWidth(), getHeight());
+                // Lấy kích thước thực tế của vùng hiển thị (đã trừ thanh tiêu đề)
+                int w = getContentPane().getWidth();
+                int h = getContentPane().getHeight();
+
+                // Ép mainContentPanel phủ kín vùng này
+                mainContentPanel.setBounds(0, 0, w, h);
                 mainContentPanel.revalidate();
             }
         });
@@ -121,7 +125,7 @@ public class SalesView extends JFrame {
         lblAvatar.setBackground(Color.WHITE);
         lblAvatar.setHorizontalAlignment(SwingConstants.CENTER);
         lblAvatar.setPreferredSize(new Dimension(32, 32));
-        lblAvatar.putClientProperty(FlatClientProperties.STYLE, "arc: 999");
+        //lblAvatar.putClientProperty(FlatClientProperties.STYLE, "arc: 999");
 
         JLabel lblUserInfo = new JLabel(currentUser.getName().toUpperCase() + " | " + roleLabel);
         lblUserInfo.setFont(new Font("Segoe UI", Font.BOLD, 14));

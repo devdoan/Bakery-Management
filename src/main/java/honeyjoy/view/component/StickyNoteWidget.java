@@ -58,7 +58,7 @@ public class StickyNoteWidget extends JPanel {
         txtContent.setLineWrap(true);
         txtContent.setOpaque(false);
         txtContent.setEditable(false);
-        txtContent.setFont(new Font("Comic Sans MS", Font.PLAIN, 13)); // Font kiểu viết tay
+        txtContent.setFont(new Font("Segoe UI", Font.PLAIN, 14));; // Font kiểu viết tay
         txtContent.setBorder(new EmptyBorder(5, 5, 5, 5));
 
         // --- FOOTER (Checkmark) ---
@@ -124,7 +124,7 @@ public class StickyNoteWidget extends JPanel {
                 "Xác nhận", JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
-            note.markDeleted(currentUserId);
+            note.closeDisplay(currentUserId);
             service.updateNote(note);
             // Xóa khỏi UI
             parentLayer.remove(this);

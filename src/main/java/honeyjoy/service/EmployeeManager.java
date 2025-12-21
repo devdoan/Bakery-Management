@@ -169,7 +169,7 @@ public class EmployeeManager {
         return null;
     }
 
-    private Employee findById(String id) {
+    public Employee findById(String id) {
         return employees.stream().filter(e -> e.getId().equals(id)).findFirst().orElse(null);
     }
 

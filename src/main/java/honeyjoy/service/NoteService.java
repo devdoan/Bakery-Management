@@ -27,34 +27,55 @@ public class NoteService {
         JsonFileHandler.saveToFile(notes, NOTE_FILE);
     }
 
-    // Gửi note mới
     public void sendNote(StickyNote note) {
         notes.add(note);
         save();
     }
 
-    // Cập nhật vị trí hoặc trạng thái
     public void updateNote(StickyNote note) {
-        // Vì note là tham chiếu trong list nên chỉ cần save lại
         save();
     }
 
-    // Lấy danh sách note hiển thị cho người dùng (Stickies trên màn hình)
+    // [MỚI] Thu hồi Note
+    public void recallNote(String noteId, String byId, String byName) {
+        StickyNote target = notes.stream().filter(n -> n.getId().equals(noteId)).findFirst().orElse(null);
+        if (target != null) {
+            target.recall(byId, byName);
+            save();
+        }
+    }
+
+    // [MỚI] Mở lại note đã tắt (Ghim lại lên màn hình)
+    public void reopenNote(String noteId, String userId) {
+        StickyNote target = notes.stream().filter(n -> n.getId().equals(noteId)).findFirst().orElse(null);
+        if (target != null) {
+            target.reopenDisplay(userId);
+            save();
+        }
+    }
+
+    // Lấy note hiển thị trên màn hình (Phải chưa bị thu hồi & Chưa bị tắt)
     public List<StickyNote> getActiveNotesForUser(String userId) {
         return notes.stream()
-                .filter(n -> n.getReceiverIds().contains(userId)) // Là người nhận
-                .filter(n -> !n.isDeletedFor(userId))             // Chưa xóa
+                .filter(n -> n.getReceiverIds().contains(userId))
+                .filter(n -> !n.isRecalled())           // Chưa bị thu hồi
+                .filter(n -> !n.isClosedFor(userId))    // Chưa bị tắt thủ công
                 .collect(Collectors.toList());
     }
 
-    // Lấy danh sách cho Manager (Xem tất cả) hoặc Sender (Xem note mình gửi)
+    // Lấy danh sách note ĐẾN (Inbox) - Để quản lý mở lại
+    public List<StickyNote> getInboxNotes(String userId) {
+        return notes.stream()
+                .filter(n -> n.getReceiverIds().contains(userId))
+                .filter(n -> !n.isRecalled()) // Note bị thu hồi thì khỏi mở lại
+                .collect(Collectors.toList());
+    }
+
+    // Lấy lịch sử gửi (Sent) hoặc Quản lý tất cả
     public List<StickyNote> getHistoryNotes(String userId, boolean isManager) {
-        if (isManager) {
-            return new ArrayList<>(notes); // Manager thấy hết
-        }
+        if (isManager) return new ArrayList<>(notes);
         return notes.stream()
                 .filter(n -> n.getSenderId().equals(userId))
-                .filter(n -> !n.isDeletedFor(userId)) // Sender cũng có thể xóa khỏi list của mình
                 .collect(Collectors.toList());
     }
 }

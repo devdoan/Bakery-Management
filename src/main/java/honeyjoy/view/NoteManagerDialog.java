@@ -24,35 +24,35 @@ public class NoteManagerDialog extends JDialog {
         this.empManager = em;
         this.currentUser = user;
 
-        setSize(800, 500);
+        setSize(950, 600); // Tăng kích thước
         setLocationRelativeTo(parent);
 
         tabbedPane = new JTabbedPane();
 
-        // Tab 1: Tạo note mới
+        // Tab 1: Soạn
         tabbedPane.addTab("Soạn Note Mới", createComposePanel());
 
-        // Tab 2: Lịch sử gửi đi (Hoặc quản lý toàn bộ nếu là Manager)
-        String title = (currentUser instanceof Manager) ? "Quản Lý Tất Cả Note" : "Note Đã Gửi";
+        // Tab 2: Hộp thư đến (Để mở lại note đã tắt)
+        tabbedPane.addTab("Hộp Thư Đến (Ghim lại Note)", createInboxPanel());
+
+        // Tab 3: Quản lý / Đã gửi (Để thu hồi)
+        String title = (currentUser instanceof Manager) ? "Quản Lý Tất Cả (Admin)" : "Note Đã Gửi";
         tabbedPane.addTab(title, createHistoryPanel());
 
         add(tabbedPane);
         setVisible(true);
     }
 
+    // --- TAB 1: SOẠN THẢO (Giữ nguyên logic cũ) ---
     private JPanel createComposePanel() {
         JPanel p = new JPanel(new BorderLayout(10, 10));
         p.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
-        // Chọn người nhận (List checkbox hoặc JList)
         JPanel pnlReceivers = new JPanel(new BorderLayout());
         pnlReceivers.setBorder(BorderFactory.createTitledBorder("Chọn Người Nhận"));
-
         DefaultListModel<Employee> listModel = new DefaultListModel<>();
         for(Employee e : empManager.getAllEmployees()) {
-            if (!e.getId().equals(currentUser.getId())) { // Không gửi cho chính mình
-                listModel.addElement(e);
-            }
+            if (!e.getId().equals(currentUser.getId())) listModel.addElement(e);
         }
         JList<Employee> listEmp = new JList<>(listModel);
         listEmp.setCellRenderer(new DefaultListCellRenderer() {
@@ -65,45 +65,34 @@ public class NoteManagerDialog extends JDialog {
             }
         });
         pnlReceivers.add(new JScrollPane(listEmp), BorderLayout.CENTER);
-        pnlReceivers.setPreferredSize(new Dimension(200, 0));
+        pnlReceivers.setPreferredSize(new Dimension(250, 0));
 
-        // Nội dung
         JTextArea txtContent = new JTextArea();
         txtContent.setBorder(BorderFactory.createTitledBorder("Nội dung Note"));
         txtContent.setLineWrap(true);
+        txtContent.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-        // Nút gửi
         JButton btnSend = new JButton("GỬI NOTE (DÁN LÊN MÀN HÌNH HỌ)");
         btnSend.setBackground(new Color(46, 204, 113));
         btnSend.setForeground(Color.WHITE);
-        btnSend.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btnSend.setPreferredSize(new Dimension(100, 45));
 
         btnSend.addActionListener(e -> {
             List<Employee> selected = listEmp.getSelectedValuesList();
             String content = txtContent.getText().trim();
-
-            if (selected.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Chưa chọn người nhận!");
-                return;
+            if (selected.isEmpty() || content.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Chọn người nhận và nhập nội dung!"); return;
             }
-            if (content.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Chưa nhập nội dung!");
-                return;
-            }
-
             List<String> receiverIds = new ArrayList<>();
             for(Employee emp : selected) receiverIds.add(emp.getId());
 
             StickyNote note = new StickyNote(currentUser.getId(), currentUser.getName(), receiverIds, content);
             noteService.sendNote(note);
+            JOptionPane.showMessageDialog(this, "Đã gửi!");
+            txtContent.setText(""); listEmp.clearSelection();
 
-            JOptionPane.showMessageDialog(this, "Đã gửi thành công!");
-            txtContent.setText("");
-            listEmp.clearSelection();
-
-            // Chuyển sang tab lịch sử để xem
-            tabbedPane.setSelectedIndex(1);
-            // Cần refresh lại bảng lịch sử (Logic refresh ở dưới)
+            // Refresh 2 tab kia
+            refreshTab(1); refreshTab(2);
         });
 
         p.add(pnlReceivers, BorderLayout.WEST);
@@ -112,10 +101,55 @@ public class NoteManagerDialog extends JDialog {
         return p;
     }
 
+    // --- TAB 2: HỘP THƯ ĐẾN (Xử lý MỞ LẠI NOTE) ---
+    private JPanel createInboxPanel() {
+        JPanel p = new JPanel(new BorderLayout());
+        String[] cols = {"ID", "Ngày Nhận", "Người Gửi", "Nội Dung", "Trạng Thái Hiển Thị"};
+        DefaultTableModel model = new DefaultTableModel(cols, 0);
+        JTable table = new JTable(model);
+
+        // Load data
+        List<StickyNote> inbox = noteService.getInboxNotes(currentUser.getId());
+        for(StickyNote n : inbox) {
+            boolean isHidden = n.isClosedFor(currentUser.getId());
+            model.addRow(new Object[]{
+                    n.getId(), n.getCreatedDate(), n.getSenderName(), n.getContent(),
+                    isHidden ? "Đã tắt (Ẩn)" : "Đang hiện"
+            });
+        }
+
+        // Ẩn cột ID
+        table.getColumnModel().getColumn(0).setMinWidth(0);
+        table.getColumnModel().getColumn(0).setMaxWidth(0);
+
+        JButton btnReopen = new JButton("Ghim lại lên màn hình (Mở lại)");
+        btnReopen.setBackground(new Color(52, 152, 219));
+        btnReopen.setForeground(Color.WHITE);
+
+        btnReopen.addActionListener(e -> {
+            int row = table.getSelectedRow();
+            if(row < 0) return;
+            String noteId = (String) table.getModel().getValueAt(row, 0);
+            String status = (String) table.getModel().getValueAt(row, 4);
+
+            if (status.contains("Đang hiện")) {
+                JOptionPane.showMessageDialog(this, "Note này đang hiện rồi!");
+            } else {
+                noteService.reopenNote(noteId, currentUser.getId());
+                JOptionPane.showMessageDialog(this, "Đã ghim lại note!");
+                refreshTab(1); // Refresh chính tab này
+            }
+        });
+
+        p.add(new JScrollPane(table), BorderLayout.CENTER);
+        p.add(btnReopen, BorderLayout.SOUTH);
+        return p;
+    }
+
+    // --- TAB 3: LỊCH SỬ / QUẢN LÝ (Xử lý THU HỒI) ---
     private JPanel createHistoryPanel() {
         JPanel p = new JPanel(new BorderLayout());
-
-        String[] cols = {"Ngày Gửi", "Người Gửi", "Người Nhận", "Nội Dung", "Trạng Thái", "Đã xóa bởi"};
+        String[] cols = {"ID", "Ngày Gửi", "Người Gửi", "Người Nhận", "Nội Dung", "Trạng Thái"};
         DefaultTableModel model = new DefaultTableModel(cols, 0);
         JTable table = new JTable(model);
 
@@ -123,36 +157,68 @@ public class NoteManagerDialog extends JDialog {
         List<StickyNote> history = noteService.getHistoryNotes(currentUser.getId(), isManager);
 
         for(StickyNote n : history) {
-            String receivers = String.join(", ", n.getReceiverIds());
+            // [LOGIC MỚI] Dịch ID sang Tên
+            List<String> receiverNames = new ArrayList<>();
+            for (String rid : n.getReceiverIds()) {
+                Employee e = empManager.findById(rid); // Hàm này giờ đã là public
+                if (e != null) {
+                    receiverNames.add(e.getName());
+                } else {
+                    receiverNames.add(rid); // Nếu tìm không ra thì hiển thị tạm ID
+                }
+            }
+            String receivers = String.join(", ", receiverNames); // Nối các tên lại bằng dấu phẩy
 
-            // Tính trạng thái đọc
-            long readCount = n.getReceiverIds().stream().filter(n::isReadBy).count();
-            String status = readCount + "/" + n.getReceiverIds().size() + " đã đọc";
-
-            // Tính trạng thái xóa
-            List<String> deleters = new ArrayList<>(n.getDeletedStatus().keySet());
-            String delInfo = deleters.isEmpty() ? "-" : String.join(", ", deleters);
+            // Tính trạng thái (Code cũ)
+            String status;
+            if (n.isRecalled()) {
+                status = n.getRecallStatusDetail(n.getReceiverIds().get(0));
+            } else {
+                long readCount = n.getReceiverIds().stream().filter(n::isReadBy).count();
+                status = "Đang gửi (" + readCount + "/" + n.getReceiverIds().size() + " đã đọc)";
+            }
 
             model.addRow(new Object[]{
-                    n.getCreatedDate(),
-                    n.getSenderName(),
-                    receivers,
-                    n.getContent(),
-                    status,
-                    delInfo
+                    n.getId(), n.getCreatedDate(), n.getSenderName(), receivers, n.getContent(), status
             });
         }
 
-        p.add(new JScrollPane(table), BorderLayout.CENTER);
+        table.getColumnModel().getColumn(0).setMinWidth(0);
+        table.getColumnModel().getColumn(0).setMaxWidth(0);
+        table.getColumnModel().getColumn(5).setPreferredWidth(200);
 
-        JButton btnRefresh = new JButton("Làm mới danh sách");
-        btnRefresh.addActionListener(e -> {
-            // Logic reload table (đơn giản là đóng mở lại dialog hoặc trích xuất hàm load)
-            dispose();
-            new NoteManagerDialog((JFrame)getParent(), noteService, empManager, currentUser);
+        JButton btnRecall = new JButton("THU HỒI NOTE NÀY");
+        btnRecall.setBackground(new Color(231, 76, 60));
+        btnRecall.setForeground(Color.WHITE);
+
+        btnRecall.addActionListener(e -> {
+            int row = table.getSelectedRow();
+            if(row < 0) { JOptionPane.showMessageDialog(this, "Chọn note cần thu hồi!"); return; }
+
+            String noteId = (String) table.getModel().getValueAt(row, 0);
+            String noteContent = (String) table.getModel().getValueAt(row, 4);
+            String currentStatus = (String) table.getModel().getValueAt(row, 5);
+
+            if (currentStatus.contains("Thu hồi")) {
+                JOptionPane.showMessageDialog(this, "Note này đã bị thu hồi rồi!");
+                return;
+            }
+
+            if (JOptionPane.showConfirmDialog(this, "Bạn chắc chắn muốn thu hồi?\nNgười nhận sẽ không thấy note này nữa.", "Xác nhận", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                noteService.recallNote(noteId, currentUser.getId(), currentUser.getName());
+                JOptionPane.showMessageDialog(this, "Đã thu hồi thành công!");
+                refreshTab(2); // Refresh tab history
+            }
         });
-        p.add(btnRefresh, BorderLayout.SOUTH);
 
+        p.add(new JScrollPane(table), BorderLayout.CENTER);
+        p.add(btnRecall, BorderLayout.SOUTH);
         return p;
+    }
+
+    // Hàm tiện ích để refresh lại tab khi chuyển hoặc thao tác xong
+    private void refreshTab(int index) {
+        if (index == 1) tabbedPane.setComponentAt(1, createInboxPanel());
+        if (index == 2) tabbedPane.setComponentAt(2, createHistoryPanel());
     }
 }

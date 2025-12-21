@@ -1,40 +1,90 @@
 [
   {
-    "id": "148473b6-d827-41af-9d5f-7977fdadfcc2",
+    "id": "0cdbdf8d-0c51-412b-bab9-fa61618c4ba2",
     "senderId": "ADMIN_OWNER",
     "senderName": "Doan Nhat An",
     "receiverIds": [
       "CASHIER_00001"
     ],
-    "content": "Nhớ lau nhà khi bắt đầu ca làm nhé em!",
-    "createdDate": "2025-12-22T00:01:20.021609600",
+    "content": "Ủa alo, em có nhận hàng với lau sàn cho chị chưa em?",
+    "createdDate": "2025-12-22T00:25:03.684597300",
     "readStatus": {
-      "CASHIER_00001": false
+      "CASHIER_00001": true
     },
-    "deletedStatus": {
-      "CASHIER_00001": "2025-12-22T00:04:08.313619600"
+    "closedStatus": {
+      "CASHIER_00001": "2025-12-22T00:35:50.993983400"
     },
-    "x": 925,
-    "y": 464,
+    "isRecalled": false,
+    "readBeforeRecall": {},
+    "x": 663,
+    "y": 454,
     "colorHex": "#f1c40f"
   },
   {
-    "id": "66a6aaf3-5cce-4bba-9927-58d1c105d984",
+    "id": "663911e6-e840-4c9b-a659-e751f3a0594e",
     "senderId": "CASHIER_00001",
     "senderName": "Võ Hoàng Phi Oanh",
     "receiverIds": [
       "ADMIN_OWNER"
     ],
-    "content": "Khi nào anh thuê thêm người vậy?",
-    "createdDate": "2025-12-22T00:03:29.223339400",
+    "content": "Ai thèm bà nội, lương có mấy đồng mà hả đòi hỏi quá à!",
+    "createdDate": "2025-12-22T00:26:47.638349700",
     "readStatus": {
       "ADMIN_OWNER": false
     },
-    "deletedStatus": {
-      "ADMIN_OWNER": "2025-12-22T00:10:23.123855900"
+    "closedStatus": {},
+    "isRecalled": true,
+    "recalledBy": "Võ Hoàng Phi Oanh",
+    "recalledAt": "2025-12-22T00:26:55.764180700",
+    "readBeforeRecall": {
+      "ADMIN_OWNER": false
     },
-    "x": 805,
-    "y": 200,
+    "x": 50,
+    "y": 50,
+    "colorHex": "#f1c40f"
+  },
+  {
+    "id": "b220a23e-c181-431e-b363-fb9d49ff8d18",
+    "senderId": "ADMIN_OWNER",
+    "senderName": "Doan Nhat An",
+    "receiverIds": [
+      "CASHIER_00001"
+    ],
+    "content": "Hồi nãy em nói gì chị đó em?",
+    "createdDate": "2025-12-22T00:35:00.813121500",
+    "readStatus": {
+      "CASHIER_00001": true
+    },
+    "closedStatus": {
+      "CASHIER_00001": "2025-12-22T00:35:48.721643100"
+    },
+    "isRecalled": false,
+    "readBeforeRecall": {},
+    "x": 53,
+    "y": 57,
+    "colorHex": "#f1c40f"
+  },
+  {
+    "id": "1e1c9e5d-e992-4101-8744-660c924c054a",
+    "senderId": "CASHIER_00001",
+    "senderName": "Võ Hoàng Phi Oanh",
+    "receiverIds": [
+      "ADMIN_OWNER"
+    ],
+    "content": "em đâu có đâu chị",
+    "createdDate": "2025-12-22T00:36:02.115888800",
+    "readStatus": {
+      "ADMIN_OWNER": false
+    },
+    "closedStatus": {},
+    "isRecalled": true,
+    "recalledBy": "Doan Nhat An",
+    "recalledAt": "2025-12-22T00:36:47.143975600",
+    "readBeforeRecall": {
+      "ADMIN_OWNER": false
+    },
+    "x": 227,
+    "y": 97,
     "colorHex": "#f1c40f"
   }
 ]
