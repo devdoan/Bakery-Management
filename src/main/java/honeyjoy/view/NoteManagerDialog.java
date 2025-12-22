@@ -43,7 +43,7 @@ public class NoteManagerDialog extends JDialog {
         setVisible(true);
     }
 
-    // --- TAB 1: SOẠN THẢO (Giữ nguyên logic cũ) ---
+    // --- TAB 1: SOẠN THẢO  ---
     private JPanel createComposePanel() {
         JPanel p = new JPanel(new BorderLayout(10, 10));
         p.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
@@ -101,7 +101,7 @@ public class NoteManagerDialog extends JDialog {
         return p;
     }
 
-    // --- TAB 2: HỘP THƯ ĐẾN (Xử lý MỞ LẠI NOTE) ---
+    // --- TAB 2: HỘP THƯ ĐẾN  ---
     private JPanel createInboxPanel() {
         JPanel p = new JPanel(new BorderLayout());
         String[] cols = {"ID", "Ngày Nhận", "Người Gửi", "Nội Dung", "Trạng Thái Hiển Thị"};
@@ -169,7 +169,7 @@ public class NoteManagerDialog extends JDialog {
             }
             String receivers = String.join(", ", receiverNames); // Nối các tên lại bằng dấu phẩy
 
-            // Tính trạng thái (Code cũ)
+            // Tính trạng thái
             String status;
             if (n.isRecalled()) {
                 status = n.getRecallStatusDetail(n.getReceiverIds().get(0));

@@ -36,16 +36,16 @@ public class SalesView extends JFrame {
     private final InventoryService inventoryService;
     private final OrderManager orderManager;
 
-    // [NEW] Service cho Note
+    // Service cho Note
     private final NoteService noteService;
 
     // Giỏ hàng
     private final Map<String, Integer> shoppingCart = new HashMap<>();
 
     // --- COMPONENTS ---
-    // [NEW] LayeredPane để chứa Note nổi lên trên
+    // LayeredPane để chứa Note nổi lên trên
     private JLayeredPane layeredPane;
-    // [NEW] Panel chứa toàn bộ giao diện bán hàng cũ (nằm lớp dưới)
+    // Panel chứa toàn bộ giao diện bán hàng cũ (nằm lớp dưới)
     private JPanel mainContentPanel;
 
     private JPanel productGridPanel;
@@ -64,7 +64,7 @@ public class SalesView extends JFrame {
         initComponents();
         loadProductsToGrid();
 
-        // [NEW] Load các note lên màn hình
+        // Load các note lên màn hình
         loadStickyNotes();
 
         this.setVisible(true);
@@ -172,7 +172,7 @@ public class SalesView extends JFrame {
             menuMain.addSeparator();
         }
 
-        // [NEW] ITEM MENU STICKY NOTE
+        // menu StickyNote
         JMenuItem itemNote = new JMenuItem("Gửi tin nhắn / Sticky Note");
         itemNote.setIcon(UIManager.getIcon("FileView.fileIcon")); // Icon mặc định (có thể thay)
         itemNote.addActionListener(e -> {
@@ -212,7 +212,7 @@ public class SalesView extends JFrame {
         menuBar.add(menuAccount);
         navbar.add(menuBar, BorderLayout.EAST);
 
-        // [MODIFIED] Add vào mainContentPanel thay vì this
+        // Add vào mainContentPanel thay vì this
         mainContentPanel.add(navbar, BorderLayout.NORTH);
 
         // =====================================================================
@@ -227,7 +227,7 @@ public class SalesView extends JFrame {
         scrollPane.getVerticalScrollBar().setUnitIncrement(20);
         scrollPane.setBorder(null);
 
-        // [MODIFIED] Add vào mainContentPanel
+        // Add vào mainContentPanel
         mainContentPanel.add(scrollPane, BorderLayout.CENTER);
 
         // =====================================================================
@@ -258,7 +258,7 @@ public class SalesView extends JFrame {
         bottomPanel.add(lblCartStatus, BorderLayout.WEST);
         bottomPanel.add(actionPanel, BorderLayout.EAST);
 
-        // [MODIFIED] Add vào mainContentPanel
+        // Add vào mainContentPanel
         mainContentPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         // --- EVENTS ---
@@ -278,7 +278,7 @@ public class SalesView extends JFrame {
         });
     }
 
-    // --- [NEW] LOAD STICKY NOTES ---
+    // --- LOAD STICKY NOTES ---
     public void loadStickyNotes() {
         // Xóa các note cũ trên UI (nếu có) để vẽ lại, tránh trùng lặp
         for (Component comp : layeredPane.getComponentsInLayer(JLayeredPane.PALETTE_LAYER)) {

@@ -1,10 +1,10 @@
 [
   {
     "id": "CASHIER_00001",
-    "name": "Võ Hoàng Phi Oanh",
+    "name": "Nguyễn Hoàng Phi Yến",
     "phoneNumber": "02703833768",
     "address": "20 Bửu ĐÌnh",
-    "username": "oanh",
+    "username": "yen",
     "password": "123",
     "role": "CASHIER",
     "hireDate": "2025-12-19",

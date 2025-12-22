@@ -36,7 +36,7 @@ public class NoteService {
         save();
     }
 
-    // [MỚI] Thu hồi Note
+    // Thu hồi Note
     public void recallNote(String noteId, String byId, String byName) {
         StickyNote target = notes.stream().filter(n -> n.getId().equals(noteId)).findFirst().orElse(null);
         if (target != null) {
@@ -45,7 +45,7 @@ public class NoteService {
         }
     }
 
-    // [MỚI] Mở lại note đã tắt (Ghim lại lên màn hình)
+    // Mở lại note đã tắt (Ghim lại lên màn hình)
     public void reopenNote(String noteId, String userId) {
         StickyNote target = notes.stream().filter(n -> n.getId().equals(noteId)).findFirst().orElse(null);
         if (target != null) {
@@ -63,7 +63,7 @@ public class NoteService {
                 .collect(Collectors.toList());
     }
 
-    // Lấy danh sách note ĐẾN (Inbox) - Để quản lý mở lại
+    // Lấy danh sách note đén (Inbox) - Để quản lý mở lại
     public List<StickyNote> getInboxNotes(String userId) {
         return notes.stream()
                 .filter(n -> n.getReceiverIds().contains(userId))
@@ -71,7 +71,7 @@ public class NoteService {
                 .collect(Collectors.toList());
     }
 
-    // Lấy lịch sử gửi (Sent) hoặc Quản lý tất cả
+    // Lấy lịch sử gửi
     public List<StickyNote> getHistoryNotes(String userId, boolean isManager) {
         if (isManager) return new ArrayList<>(notes);
         return notes.stream()

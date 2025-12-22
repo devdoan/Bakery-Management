@@ -28,7 +28,7 @@ public class StickyNote {
     private int y = 50;
     private String colorHex;
 
-    // [QUAN TRỌNG 1] Constructor mặc định (No-args)
+    // Constructor mặc định , ko attribute
     // Gson CẦN cái này để chạy các dòng "new HashMap<>()" ở trên
     public StickyNote() {
         this.colorHex = "#f1c40f";
@@ -48,7 +48,7 @@ public class StickyNote {
         }
     }
 
-    // [QUAN TRỌNG 2] Các hàm getter/checker phải kiểm tra null (Defensive Programming)
+    // Các hàm getter/checker phải kiểm tra null
     // Để xử lý dữ liệu cũ từ file JSON
 
     public boolean isClosedFor(String userId) {

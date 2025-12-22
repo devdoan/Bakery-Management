@@ -70,7 +70,7 @@ public class StickyNoteWidget extends JPanel {
         chkRead.setSelected(note.isReadBy(currentUserId));
         chkRead.setFont(new Font("Segoe UI", Font.PLAIN, 10));
 
-        // Nếu đã đọc rồi thì disable hoặc vẫn để đó tùy logic
+        // Nếu đã đọc rồi thì disable hoặc vẫn để đó tùy
         chkRead.addActionListener(e -> {
             if (chkRead.isSelected()) {
                 note.markRead(currentUserId);
